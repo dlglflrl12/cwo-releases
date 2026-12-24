@@ -246,6 +246,16 @@ public final class Mc {
         }
     }
 
+    /** 나에게만 보이는 채팅 글 */
+    public static void chat(net.minecraft.network.chat.Component text) {
+        if (mc().player == null) return;
+        //#if MC >= 26.1
+        mc().player.sendSystemMessage(text);
+        //#else
+        mc().player.displayClientMessage(text, false);
+        //#endif
+    }
+
     public static boolean fullscreen() { return mc().options.fullscreen().get(); }
     public static void setFullscreen(boolean on) { mc().options.fullscreen().set(on); }
 

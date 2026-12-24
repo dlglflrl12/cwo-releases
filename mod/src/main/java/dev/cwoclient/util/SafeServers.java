@@ -15,9 +15,9 @@ import java.util.Set;
  */
 public final class SafeServers {
     /** 규칙에 이름이 나오거나 그 설명에 그대로 해당하는 것 */
-    private static final Set<String> RISKY = Set.of("freelook", "togglesprint", "waypoints", "autogg", "blockinfo", "reach");
+    private static final Set<String> RISKY = Set.of("freelook", "togglesprint", "waypoints", "autogg", "blockinfo", "reach", "nametags", "deathpoint");
     /** 규칙에 분명히 적혀 있지 않은 것 (Strict 에서만 끔) */
-    private static final Set<String> UNCLEAR = Set.of("combo", "hitboxes", "fog", "time", "weather", "overlays", "chunkborders", "zoom");
+    private static final Set<String> UNCLEAR = Set.of("combo", "hitboxes", "fog", "time", "weather", "overlays", "chunkborders", "zoom", "light", "shulkertooltip", "iteminfo");
 
     private static boolean active;
     private static int announce; // 접속 화면이 끝난 뒤 알림을 띄우려고 기다리는 중 (끈 개수)

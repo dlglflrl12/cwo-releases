@@ -15,6 +15,8 @@ import dev.cwoclient.module.impl.AutoGG;
 import dev.cwoclient.module.impl.Freelook;
 import dev.cwoclient.module.impl.Fullbright;
 import dev.cwoclient.module.pvp.Particles;
+import dev.cwoclient.module.impl.Reconnect;
+import dev.cwoclient.module.impl.ShulkerTooltip;
 import dev.cwoclient.module.impl.Zoom;
 import dev.cwoclient.util.CombatTracker;
 import dev.cwoclient.util.WaypointManager;
@@ -112,6 +114,9 @@ public class CwoClient implements ClientModInitializer {
             if (screen instanceof PauseScreen) {
                 Screens.getButtons(screen).add(Button.builder(Component.literal("Cwo"),
                         b -> Mc.setScreen(new ClickGuiScreen(screen))).bounds(4, 4, 50, 20).build());
+            }
+            if (screen instanceof net.minecraft.client.gui.screens.DisconnectedScreen && active(Reconnect.class) != null) {
+                active(Reconnect.class).addButton(Screens.getButtons(screen), w, h);
             }
             // 바닐라 메인 화면 · 서버 목록 오른쪽 위에 계정 바꾸기 버튼
             if (Accounts.available() && (screen instanceof net.minecraft.client.gui.screens.TitleScreen
@@ -284,8 +289,82 @@ public class CwoClient implements ClientModInitializer {
         if (t == 390) { Mc.setScreen(null); SafeServers.testHost = "nothypixel.net"; }
         if (t == 400) {
             testCheck("safe mode back on", modules.get(Freelook.class).isEnabled() && modules.get(dev.cwoclient.module.impl.ToggleSprint.class).isEnabled());
+            modules.get(dev.cwoclient.module.impl.ToggleSprint.class).setEnabled(false);
+        }
+        // 셜커 미리보기: 인벤토리를 열고 셜커 상자 위에 마우스를 올려 봄
+        if (t == 405) {
+            for (Module m : modules.all()) if (m instanceof HudModule) m.setEnabled(false);
+            p.getInventory().setItem(11, ShulkerTooltip.testStack());
+            p.getInventory().setItem(12, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COOKED_BEEF, 8));
+            Mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(p));
+        }
+        if (t == 410) testMouseSlot(11);
+        if (t == 450) {
+            testCheck("shulker contents", ShulkerTooltip.contents(p.getInventory().getItem(11)) != null);
+            testShot("shulker");
+        }
+        if (t == 455) testMouseSlot(12);
+        if (t == 490) testShot("food");
+        if (t == 495) {
+            Mc.setScreen(null);
+            p.setYRot(0f);
+            p.setXRot(0f);
+            testWall();
+        }
+        if (t == 530) testShot("nametag-off");
+        if (t == 531) modules.get(dev.cwoclient.module.impl.ClearNametags.class).setEnabled(true);
+        if (t == 545) testShot("nametag-on");
+        if (t == 550) {
+            modules.get(dev.cwoclient.module.hud.LightLevelHud.class).setEnabled(true);
+            Mc.mc().getSingleplayerServer().execute(() -> Mc.mc().getSingleplayerServer().getPlayerList().getPlayers().get(0).setHealth(0f));
+        }
+        if (t == 580) {
+            testCheck("death point", WaypointManager.inWorld().stream().anyMatch(w -> w.name.equals("Last Death")));
+            testShot("death");
+        }
+        if (t == 585) {
+            //#if MC >= 1.20.2
+            Reconnect.last = new net.minecraft.client.multiplayer.ServerData("Test", "localhost", net.minecraft.client.multiplayer.ServerData.Type.OTHER);
+            //#else
+            Reconnect.last = new net.minecraft.client.multiplayer.ServerData("Test", "localhost", false);
+            //#endif
+            Mc.setScreen(new net.minecraft.client.gui.screens.DisconnectedScreen(new net.minecraft.client.gui.screens.TitleScreen(),
+                    Component.literal("Connection Lost"), Component.literal("Timed out")));
+        }
+        if (t == 600) {
+            testShot("reconnect");
+            testClickWidget("Reconnect");
+        }
+        if (t == 640) {
+            testCheck("reconnect button", !(Mc.screen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen d) || !d.getTitle().getString().equals("Connection Lost"));
             testDone();
         }
+    }
+
+    /** 자동 테스트용: 눈앞에 벽을 세우고 그 뒤에 이름표 달린 갑옷 거치대 */
+    private static void testWall() {
+        var server = Mc.mc().getSingleplayerServer();
+        server.execute(() -> {
+            var level = server.overworld();
+            var at = server.getPlayerList().getPlayers().get(0).blockPosition();
+            for (int x = -4; x <= 4; x++) for (int y = -1; y <= 4; y++) for (int z = 0; z <= 8; z++) {
+                boolean solid = y == -1 || z == 4 && x < 2;
+                level.setBlockAndUpdate(at.offset(x, y, z), (solid ? net.minecraft.world.level.block.Blocks.STONE : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+            }
+            for (int i = 0; i < 2; i++) {
+                var a = new net.minecraft.world.entity.decoration.ArmorStand(level, at.getX() + (i == 0 ? 0.5 : 3.5), at.getY(), at.getZ() + 6.5);
+                a.setCustomName(Component.literal(i == 0 ? "BehindWall" : "InTheOpen"));
+                a.setCustomNameVisible(true);
+                level.addFreshEntity(a);
+            }
+        });
+    }
+
+    /** 자동 테스트용: 인벤토리 화면에서 i번 칸 위로 마우스만 옮기기 */
+    private static void testMouseSlot(int i) {
+        var w = Mc.mc().getWindow();
+        int x = (w.getGuiScaledWidth() - 176) / 2 + 8 + (i % 9) * 18 + 8, y = (w.getGuiScaledHeight() - 166) / 2 + 84 + (i / 9 - 1) * 18 + 8;
+        testMouse("slot " + i, x, y, false);
     }
 
     private static void testCheck(String what, boolean ok) {
@@ -338,7 +417,9 @@ public class CwoClient implements ClientModInitializer {
         testClickAt(id, c[0], c[1]);
     }
 
-    private static void testClickAt(String id, int gx, int gy) {
+    private static void testClickAt(String id, int gx, int gy) { testMouse(id, gx, gy, true); }
+
+    private static void testMouse(String id, int gx, int gy, boolean click) {
         int[] c = {gx, gy};
         var w = Mc.mc().getWindow();
         double sx = (double) w.getScreenWidth() / w.getGuiScaledWidth(), sy = (double) w.getScreenHeight() / w.getGuiScaledHeight();
@@ -363,7 +444,7 @@ public class CwoClient implements ClientModInitializer {
                 Thread.sleep(300);
                 System.out.println("[Cwo] Test click windows=" + ids.replace('\n', ' ') + " pointer=" + new String(new ProcessBuilder("xdotool", "getmouselocation")
                         .start().getInputStream().readAllBytes()).trim());
-                new ProcessBuilder("xdotool", "click", "1").inheritIO().start().waitFor();
+                if (click) new ProcessBuilder("xdotool", "click", "1").inheritIO().start().waitFor();
             } catch (Exception e) {
                 System.out.println("[Cwo] Test click failed: " + e);
             }
@@ -389,6 +470,7 @@ public class CwoClient implements ClientModInitializer {
 
     private void onTick(Minecraft mc) {
         SafeServers.tick();
+        Reconnect.remember();
         while (menuKey.consumeClick()) {
             if (Mc.screen() == null) Mc.setScreen(new ClickGuiScreen(null));
         }

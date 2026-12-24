@@ -41,6 +41,7 @@ public class ModuleManager {
         register(new BlockInfoHud());
         register(new InventoryHud());
         register(new SessionHud());
+        register(new LightLevelHud());
         // 화면
         register(new Zoom());
         register(new Freelook());
@@ -55,6 +56,7 @@ public class ModuleManager {
         register(new ChunkBorders());
         register(new OwnNametag());
         register(new RetroItems());
+        register(new ClearNametags());
         // PvP
         register(new HandView());
         register(new SwingAnimation());
@@ -63,6 +65,10 @@ public class ModuleManager {
         register(new Particles());
         register(new Hitboxes());
         // 편의
+        register(new ShulkerTooltip());
+        register(new ItemInfo());
+        register(new DeathPoint());
+        register(new Reconnect());
         register(new ToggleSprint());
         register(new AutoGG());
         register(new ChatTweaks());
@@ -93,7 +99,8 @@ public class ModuleManager {
             Map.entry("chat", "chat"), Map.entry("tablist", "list"), Map.entry("bossbar", "skull"),
             Map.entry("scoreboard", "scoreboard"),
             Map.entry("blockinfo", "scan"), Map.entry("inventory", "chest"), Map.entry("session", "hourglass"),
-            Map.entry("durability", "alert"));
+            Map.entry("durability", "alert"), Map.entry("shulkertooltip", "shulker"), Map.entry("iteminfo", "info"),
+            Map.entry("deathpoint", "grave"), Map.entry("reconnect", "reconnect"), Map.entry("nametags", "nametag"), Map.entry("light", "bulb"));
 
     private void register(Module m) {
         if (!m.available()) return;

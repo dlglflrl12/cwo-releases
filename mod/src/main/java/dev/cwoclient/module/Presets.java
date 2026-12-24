@@ -11,11 +11,11 @@ public final class Presets {
 
     public static final List<Preset> ALL = List.of(
             new Preset("sword", "PvP", "Keys, CPS, combo, reach, armor",
-                    Set.of("fps", "cps", "ping", "keystrokes", "armor", "potions", "combo", "reach", "togglesprint", "hitcolor", "hurtcam", "overlays", "zoom", "mainmenu", "durability")),
+                    Set.of("fps", "cps", "ping", "keystrokes", "armor", "potions", "combo", "reach", "togglesprint", "hitcolor", "hurtcam", "overlays", "zoom", "mainmenu", "durability", "shulkertooltip", "iteminfo", "reconnect")),
             new Preset("compass", "Survival", "Coordinates, block info, waypoints",
-                    Set.of("fps", "coordinates", "armor", "potions", "day", "waypoints", "blockinfo", "durability", "zoom", "freelook", "mainmenu")),
+                    Set.of("fps", "coordinates", "armor", "potions", "day", "waypoints", "blockinfo", "durability", "zoom", "freelook", "mainmenu", "shulkertooltip", "iteminfo", "deathpoint", "reconnect", "light")),
             new Preset("layout", "Clean Screen", "Only FPS and zoom",
-                    Set.of("fps", "zoom", "mainmenu")),
+                    Set.of("fps", "zoom", "mainmenu", "shulkertooltip", "reconnect")),
             new Preset("reset", "Cwo Defaults", "The set you start with", Set.of()));
 
     private static List<Module> before; // 되돌리기용: 바꾸기 전에 켜져 있던 것
