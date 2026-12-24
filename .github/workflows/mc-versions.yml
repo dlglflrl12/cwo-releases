@@ -55,7 +55,7 @@ jobs:
           ls shots
           grep -E "Test (click|screen)" run.log | head -40 || true
           if ! grep -q "Test click result: .*CreateWorldScreen\|Test click result: .*SelectWorldScreen" run.log || ! grep -q "Test click result: .*OptionsScreen" run.log; then
-            echo "::error::main menu buttons did not respond to a real mouse click"; exit 1; fi
+            echo "::error::main menu buttons did not respond to a real mouse click"; tail -n 80 run.log; exit 1; fi
           grep -E "\[Cwo\] World test|\[Cwo\] Test: no button" run.log || true
           if grep -qE "\[Cwo\] HUD error|tick error" run.log; then
             echo "::error::a HUD or mod threw an error in the world"; grep -E "HUD error|tick error" run.log | awk '!seen[$0]++' | head; exit 1; fi
@@ -70,7 +70,7 @@ jobs:
         if: always()
         working-directory: mod
         run: |
-          [ -d shots ] && [ -n "$(ls shots)" ] || exit 0
+          mkdir -p shots
           cp run.log shots/ 2>/dev/null || true
           cd shots
           git init -q -b shots-${{ matrix.mc }}
