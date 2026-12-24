@@ -370,11 +370,14 @@ public class CwoClient implements ClientModInitializer {
         }
         if (t >= 546 && t < 600) return;
         if (t >= 600) t -= 50;
+        // 첫 폭발의 연기(최대 4초쯤 남음)가 다 사라진 뒤 두 번째 폭발
+        if (t >= 590 && t < 690) return;
+        if (t >= 690) t -= 100;
         // 같은 자리에서 폭발을 두 번: 그대로 / 숨김
         // (서버가 느리면 늦게 터지므로, 터진 걸 본 뒤에 사진을 찍고 확인)
         if (t == 550 || t == 590) {
             modules.get(dev.cwoclient.module.impl.HideExplosions.class).setEnabled(t == 590);
-            dev.cwoclient.module.impl.HideExplosions.seen = dev.cwoclient.module.impl.HideExplosions.hidden = testBoomAt = 0;
+            dev.cwoclient.module.impl.HideExplosions.seen = dev.cwoclient.module.impl.HideExplosions.hidden = dev.cwoclient.module.impl.HideExplosions.passed = testBoomAt = 0;
             testExplode();
         }
         if (t > 550 && t < 630) {
@@ -382,7 +385,8 @@ public class CwoClient implements ClientModInitializer {
             if (testBoomAt > 0 && t == testBoomAt + 3) testShot(t < 590 ? "explosion-on" : "explosion-hidden");
         }
         if (t == 589) testCheck("explosions shown when off", testBoomAt > 0 && dev.cwoclient.module.impl.HideExplosions.hidden == 0);
-        if (t == 629) testCheck("explosions hidden", testBoomAt > 0 && dev.cwoclient.module.impl.HideExplosions.hidden > 0 && !dev.cwoclient.module.impl.HideExplosions.exploding);
+        if (t == 629) System.out.println("[Cwo] Explosion: hidden " + dev.cwoclient.module.impl.HideExplosions.hidden + " passed " + dev.cwoclient.module.impl.HideExplosions.passed);
+        if (t == 629) testCheck("explosions hidden", testBoomAt > 0 && dev.cwoclient.module.impl.HideExplosions.passed == 0 && dev.cwoclient.module.impl.HideExplosions.hidden > 0 && !dev.cwoclient.module.impl.HideExplosions.exploding);
         if (t == 635) {
             modules.get(dev.cwoclient.module.hud.LightLevelHud.class).setEnabled(true);
             Mc.mc().getSingleplayerServer().execute(() -> Mc.mc().getSingleplayerServer().getPlayerList().getPlayers().get(0).setHealth(0f));

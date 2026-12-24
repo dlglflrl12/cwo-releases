@@ -19,8 +19,8 @@ public class HideExplosions extends Module {
 
     /** 지금 폭발을 처리하는 중 (이때 생기는 연기만 폭발 연기) — 게임 스레드에서만 씀 */
     public static boolean exploding;
-    /** 자동 검사용: 터진 횟수, 숨긴 개수 */
-    public static int seen, hidden;
+    /** 자동 검사용: 터진 횟수, 숨긴 개수, 숨기지 않은 연기 개수 */
+    public static int seen, hidden, passed;
 
     private enum Kind { CLOUD, SMOKE, WIND, OTHER }
     private static final Map<ParticleType<?>, Kind> KINDS = new IdentityHashMap<>();
@@ -37,13 +37,15 @@ public class HideExplosions extends Module {
     }
 
     public boolean hides(ParticleOptions particle) {
-        boolean hide = switch (KINDS.computeIfAbsent(particle.getType(), HideExplosions::kind)) {
+        Kind kind = KINDS.computeIfAbsent(particle.getType(), HideExplosions::kind);
+        boolean hide = switch (kind) {
             case CLOUD -> cloud.isOn();
             case SMOKE -> exploding && smoke.isOn();
             case WIND -> wind.isOn();
             case OTHER -> false;
         };
         if (hide) hidden++;
+        else if (kind == Kind.SMOKE || kind == Kind.CLOUD) passed++;
         return hide;
     }
 }
