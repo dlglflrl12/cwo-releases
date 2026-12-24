@@ -19,8 +19,8 @@ public class HideExplosions extends Module {
 
     /** 지금 폭발을 처리하는 중 (이때 생기는 연기만 폭발 연기) — 게임 스레드에서만 씀 */
     public static boolean exploding;
-    /** 자동 검사용: 지금까지 숨긴 개수 */
-    public static int hidden;
+    /** 자동 검사용: 터진 횟수, 숨긴 개수 */
+    public static int seen, hidden;
 
     private enum Kind { CLOUD, SMOKE, WIND, OTHER }
     private static final Map<ParticleType<?>, Kind> KINDS = new IdentityHashMap<>();

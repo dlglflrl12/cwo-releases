@@ -227,7 +227,7 @@ public class CwoClient implements ClientModInitializer {
         });
     }
 
-    private static int testWorldTicks;
+    private static int testBoomAt, testWorldTicks;
 
     private static void testDone() {
         System.out.println("[Cwo] Test run finished");
@@ -315,29 +315,45 @@ public class CwoClient implements ClientModInitializer {
         if (t == 530) testShot("nametag-off");
         if (t == 531) modules.get(dev.cwoclient.module.impl.ClearNametags.class).setEnabled(true);
         if (t == 545) testShot("nametag-on");
-        // 같은 자리에서 폭발을 두 번: 그대로 / 숨김
-        if (t == 550) testExplode();
-        if (t == 555) {
-            testCheck("explosions shown when off", dev.cwoclient.module.impl.HideExplosions.hidden == 0);
-            testShot("explosion-on");
+        if (t == 546) {
+            modules.get(dev.cwoclient.module.pvp.HealthIndicator.class).setEnabled(true);
+            dev.cwoclient.module.pvp.HealthIndicator.SHOWN.clear();
+            var server = Mc.mc().getSingleplayerServer();
+            server.execute(() -> {
+                for (String s : new String[]{"^2.6 ^ ^3 {NoAI:1b,Health:4f}", "^3.4 ^ ^5 {NoAI:1b,Health:7f,CustomName:'\"Bessie\"',CustomNameVisible:1b}", "^ ^ ^6 {NoAI:1b,Health:2f}"})
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "execute as @p at @s run summon minecraft:cow " + s);
+            });
         }
-        if (t == 590) {
-            modules.get(dev.cwoclient.module.impl.HideExplosions.class).setEnabled(true);
+        if (t == 596) {
+            var shown = dev.cwoclient.module.pvp.HealthIndicator.SHOWN.values();
+            testCheck("health indicator", shown.contains("4❤") && shown.contains("7❤") && !shown.contains("2❤"));
+            testShot("health");
+        }
+        if (t == 597) modules.get(dev.cwoclient.module.pvp.HealthIndicator.class).setEnabled(false);
+        if (t >= 546 && t < 600) return;
+        if (t >= 600) t -= 50;
+        // 같은 자리에서 폭발을 두 번: 그대로 / 숨김
+        // (서버가 느리면 늦게 터지므로, 터진 걸 본 뒤에 사진을 찍고 확인)
+        if (t == 550 || t == 590) {
+            modules.get(dev.cwoclient.module.impl.HideExplosions.class).setEnabled(t == 590);
+            dev.cwoclient.module.impl.HideExplosions.seen = dev.cwoclient.module.impl.HideExplosions.hidden = testBoomAt = 0;
             testExplode();
         }
-        if (t == 595) {
-            testCheck("explosions hidden", dev.cwoclient.module.impl.HideExplosions.hidden > 0 && !dev.cwoclient.module.impl.HideExplosions.exploding);
-            testShot("explosion-hidden");
+        if (t > 550 && t < 630) {
+            if (testBoomAt == 0 && dev.cwoclient.module.impl.HideExplosions.seen > 0) testBoomAt = t;
+            if (testBoomAt > 0 && t == testBoomAt + 3) testShot(t < 590 ? "explosion-on" : "explosion-hidden");
         }
-        if (t == 610) {
+        if (t == 589) testCheck("explosions shown when off", testBoomAt > 0 && dev.cwoclient.module.impl.HideExplosions.hidden == 0);
+        if (t == 629) testCheck("explosions hidden", testBoomAt > 0 && dev.cwoclient.module.impl.HideExplosions.hidden > 0 && !dev.cwoclient.module.impl.HideExplosions.exploding);
+        if (t == 635) {
             modules.get(dev.cwoclient.module.hud.LightLevelHud.class).setEnabled(true);
             Mc.mc().getSingleplayerServer().execute(() -> Mc.mc().getSingleplayerServer().getPlayerList().getPlayers().get(0).setHealth(0f));
         }
-        if (t == 640) {
+        if (t == 675) {
             testCheck("death point", WaypointManager.inWorld().stream().anyMatch(w -> w.name.equals("Last Death")));
             testShot("death");
         }
-        if (t == 645) testDone();
+        if (t == 680) testDone();
     }
 
     private static void testExplode() {

@@ -63,7 +63,7 @@ jobs:
           if grep -q "\[Cwo\] Check FAILED" run.log || [ "$(grep -c 'Check OK: .*account' run.log)" != 3 ]; then
             echo "::error::account or server-rules check failed"; cat bridge.log; grep -E "\[Cwo\]" run.log | tail -40; grep -A25 -iE "exception" run.log | head -80; exit 1; fi
           if [ -e bridge.json ]; then echo "::error::the game left the launcher key file behind"; exit 1; fi
-          for c in 'shulker contents' 'death point' 'reconnect button' 'explosions shown when off' 'explosions hidden'; do grep -q "Check OK: $c" run.log || { echo "::error::check did not pass: $c"; tail -n 60 run.log; exit 1; }; done
+          for c in 'shulker contents' 'death point' 'reconnect button' 'explosions shown when off' 'explosions hidden' 'health indicator'; do grep -q "Check OK: $c" run.log || { echo "::error::check did not pass: $c"; tail -n 60 run.log; exit 1; }; done
           if ! grep -q "World test: zoom-off" run.log; then echo "::warning::world test did not finish"; fi
           if grep -q "Mixin audit OK" run.log && grep -q "Test run finished" run.log; then echo "GAME STARTED, ALL MIXINS OK, MENUS DRAWN"; else
             echo "::error::game test failed"; grep -iE "error|exception|mixin|caused by|at dev\.cwoclient" run.log | awk '!seen[$0]++' | head -n 120; tail -n 40 run.log; exit 1; fi

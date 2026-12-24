@@ -15,7 +15,7 @@ import java.util.Set;
  */
 public final class SafeServers {
     /** 규칙에 이름이 나오거나 그 설명에 그대로 해당하는 것 */
-    private static final Set<String> RISKY = Set.of("freelook", "waypoints", "autogg", "blockinfo", "reach", "nametags", "deathpoint");
+    private static final Set<String> RISKY = Set.of("freelook", "waypoints", "autogg", "blockinfo", "reach", "nametags", "deathpoint", "health");
     /** 규칙에 분명히 적혀 있지 않은 것 (Strict 에서만 끔) */
     private static final Set<String> UNCLEAR = Set.of("togglesprint", "combo", "hitboxes", "fog", "time", "weather", "overlays", "chunkborders", "zoom", "light", "explosions", "shulkertooltip", "iteminfo");
 

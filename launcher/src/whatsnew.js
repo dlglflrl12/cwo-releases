@@ -3,6 +3,7 @@ const WHATS_NEW = {
   id: '2026-12-24e',
   title: 'New in Cwo Client',
   items: [
+    ['Health Indicator', 'See health above players and mobs, as a number, hearts or a percentage. Turn it on in the PvP column.'],
     ['Hide Explosions', 'Turn it on in the Visual column and TNT, creepers and crystals no longer fill your screen with white clouds.'],
     ['Shulker Preview', 'Point at a shulker box to see everything inside it, slot by slot.'],
     ['Clear Nametags', 'Names behind walls are faded in Minecraft. Turn this on in the Visual column to make them easy to read.'],

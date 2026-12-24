@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ParticleManagerMixin {
     @Inject(method = "createParticle", at = @At("HEAD"), cancellable = true)
     private void cwoclient$explosions(ParticleOptions particle, double x, double y, double z, double dx, double dy, double dz, CallbackInfoReturnable<Particle> cir) {
+        if (particle == net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER) HideExplosions.seen++;
         HideExplosions h = CwoClient.active(HideExplosions.class);
         if (h != null && h.hides(particle)) cir.setReturnValue(null); // 바닐라도 못 만들면 null 을 돌려줌
     }

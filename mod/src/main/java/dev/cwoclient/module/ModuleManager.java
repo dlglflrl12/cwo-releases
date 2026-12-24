@@ -63,6 +63,7 @@ public class ModuleManager {
         register(new SwingAnimation());
         register(new HurtCam());
         register(new HitColor());
+        register(new HealthIndicator());
         register(new Particles());
         register(new Hitboxes());
         // 편의
@@ -102,7 +103,7 @@ public class ModuleManager {
             Map.entry("blockinfo", "scan"), Map.entry("inventory", "chest"), Map.entry("session", "hourglass"),
             Map.entry("durability", "alert"), Map.entry("shulkertooltip", "shulker"), Map.entry("iteminfo", "info"),
             Map.entry("deathpoint", "grave"), Map.entry("reconnect", "reconnect"), Map.entry("nametags", "nametag"), Map.entry("light", "bulb"),
-            Map.entry("explosions", "blast"));
+            Map.entry("explosions", "blast"), Map.entry("health", "heart"));
 
     private void register(Module m) {
         if (!m.available()) return;

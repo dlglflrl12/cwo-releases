@@ -29,7 +29,7 @@ public class ClientSettings extends Module {
     public final BoolSetting toasts = add(new BoolSetting("toasts", "Popups", true))
             .desc("Show a small popup when a key turns a mod on or off");
     public final ModeSetting safeMode = add(new ModeSetting("safeMode", "Hypixel", "Safe", "Safe", "Strict", "Off")).section("Server Rules")
-            .desc("On Hypixel, Safe turns off Freelook, Waypoints, Death Point, Clear Nametags, Auto GG, Block Info and Reach until you leave. Toggle Sprint keeps working, but you start it with your sprint key. Strict also turns off every mod the rules don't clearly allow");
+            .desc("On Hypixel, Safe turns off Freelook, Waypoints, Death Point, Clear Nametags, Health Indicator, Auto GG, Block Info and Reach until you leave. Toggle Sprint keeps working, but you start it with your sprint key. Strict also turns off every mod the rules don't clearly allow");
 
     public ClientSettings() {
         super("client", "Client", "Theme color and menu effects", Category.CLIENT, true);

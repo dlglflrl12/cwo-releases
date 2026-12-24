@@ -35,6 +35,7 @@
     "InGameOverlayRendererMixin",
     "ItemEntityRendererMixin",
     "ExplosionMixin",
+    "HealthLabelMixin",
     "ItemTooltipMixin",
     "LivingEntityMixin",
     "LivingEntityRendererMixin",
