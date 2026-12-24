@@ -19,7 +19,9 @@
     "ChatHudMixin",
     "ClientLevelMixin",
     "ClientWorldPropertiesMixin",
+//#if MC < 26.4
     "ContainerScreenAccessor",
+//#endif
     "EntityMixin",
     "EntityRenderDispatcherMixin",
     "FontTextureMixin",

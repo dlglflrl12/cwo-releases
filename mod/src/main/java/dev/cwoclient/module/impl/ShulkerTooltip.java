@@ -2,7 +2,6 @@ package dev.cwoclient.module.impl;
 
 import dev.cwoclient.gui.Draw;
 import dev.cwoclient.gui.Ui;
-import dev.cwoclient.mixin.ContainerScreenAccessor;
 import dev.cwoclient.module.Category;
 import dev.cwoclient.module.Module;
 import dev.cwoclient.setting.BoolSetting;
@@ -81,10 +80,13 @@ public class ShulkerTooltip extends Module {
 
     /** 화면을 다 그린 뒤에 부름 (ContainerPreviewMixin) */
     public void draw(GuiGraphics g, Screen screen, int mx, int my) {
+        ItemStack stack = pointed;
+        pointed = ItemStack.EMPTY;
         if (!(screen instanceof AbstractContainerScreen<?> cs) || !cs.getMenu().getCarried().isEmpty() || !showNow()) return;
-        var slot = ((ContainerScreenAccessor) cs).cwoclient$hoveredSlot();
-        if (slot == null || !slot.hasItem()) return;
-        ItemStack stack = slot.getItem();
+        //#if MC < 26.4
+        var slot = ((dev.cwoclient.mixin.ContainerScreenAccessor) cs).cwoclient$hoveredSlot();
+        if (slot != null && slot.hasItem()) stack = slot.getItem();
+        //#endif
         List<ItemStack> items = contents(stack);
         if (items == null) return;
         if (compact.isOn()) items = merge(items);
@@ -117,10 +119,12 @@ public class ShulkerTooltip extends Module {
         Draw.lower(g);
     }
 
+    private ItemStack pointed = ItemStack.EMPTY; // 이번 프레임에 설명을 보여 준 아이템
     private int lines = 2; // 방금 그린 설명의 줄 수
 
     /** 바닐라 설명에서 "아이템 x64 … 그리고 3개 더" 줄 빼기 */
     public List<Component> filter(ItemStack stack, List<Component> tooltip) {
+        pointed = stack;
         if (hideList.isOn() && showNow() && contents(stack) != null) {
             List<Component> out = new ArrayList<>(tooltip);
             for (int i = out.size() - 1; i > 0; i--) if (isListLine(out.get(i))) out.remove(i);
