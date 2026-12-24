@@ -95,7 +95,7 @@ public class ShulkerTooltip extends Module {
 
         // 바닐라 설명 상자(마우스 오른쪽 위에서 시작) 바로 위에. 자리가 없으면 아래에
         int x = Math.max(4, Math.min(mx + 8, screen.width - w - 4));
-        int y = my - 20 - h;
+        int y = my - 21 - h;
         if (y < 4) y = Math.min(my + lines * 10 + 6, screen.height - h - 4);
 
         int edge = Ui.accentAlpha(0xB0);
@@ -103,8 +103,7 @@ public class ShulkerTooltip extends Module {
             DyeColor d = box.getColor();
             if (d != null) edge = 0xC0000000 | DYES[d.getId() & 15];
         }
-        Draw.raise(g);
-        Draw.raise(g);
+        Draw.raise(g); // 칸의 아이템보다는 위, 바닐라 설명 글자보다는 아래
         Ui.shadow(g, x, y, w, h, 10, 0xA0);
         Ui.rect(g, x, y, x + w, y + h, Ui.R_CARD, 0xF5131219);
         Ui.outline(g, x, y, x + w, y + h, Ui.R_CARD, edge);
@@ -115,7 +114,6 @@ public class ShulkerTooltip extends Module {
             Draw.item(g, items.get(i), cx + 1, cy + 1);
             Draw.itemDecorations(g, items.get(i), cx + 1, cy + 1);
         }
-        Draw.lower(g);
         Draw.lower(g);
     }
 
