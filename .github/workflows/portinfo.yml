@@ -1,0 +1,30 @@
+name: Port info
+on: { push: { branches: [portinfo] } }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { versions: "${{ steps.v.outputs.versions }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: echo "versions=$(grep -vE '^\s*(#|$)' mod/versions.txt | awk '{print $1}' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  dump:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { mc: "${{ fromJson(needs.list.outputs.versions) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.mc }}-${{ hashFiles('mod/*.gradle', 'mod/gradle/wrapper/*') }}
+      - working-directory: mod
+        run: |
+          for t in 1 2 3; do ./gradlew build --no-daemon -q -Pmc=${{ matrix.mc }} && break; sleep $((t*40)); done
+          tools/dump.sh ${{ matrix.mc }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "dump-${{ matrix.mc }}", path: mod/dump-*.bin, retention-days: 1 }
