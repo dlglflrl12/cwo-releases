@@ -209,15 +209,12 @@ public class CwoClient implements ClientModInitializer {
                 }
                 if (testTicks == 640) Mc.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
                 testAccounts(testTicks - 670);
-                if (testTicks == 1130) Mc.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
-                if (testTicks == 1160) testClick("sp");
-                if (testTicks == 1250) testClickWidget("Create New World");
-                if (testTicks > 1250 && client.player != null && client.level != null) testWorld(++testWorldTicks);
-                if (testReconnectAt > 0 && testTicks == testReconnectAt + 80) {
-                    testCheck("reconnect button", !(Mc.screen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen d) || !d.getTitle().getString().equals("Connection Lost"));
-                    testDone();
-                }
-                if (testTicks == 1250 + 20 * 240 && testWorldTicks < 60) { // 4분 안에 월드에 못 들어감
+                testReconnect(testTicks - 1130);
+                if (testTicks == 1230) Mc.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
+                if (testTicks == 1260) testClick("sp");
+                if (testTicks == 1350) testClickWidget("Create New World");
+                if (testTicks > 1350 && client.player != null && client.level != null) testWorld(++testWorldTicks);
+                if (testTicks == 1350 + 20 * 240 && testWorldTicks < 60) { // 4분 안에 월드에 못 들어감
                     System.out.println("[Cwo] World test skipped, screen=" + Mc.screen());
                     testDone();
                 }
@@ -230,7 +227,7 @@ public class CwoClient implements ClientModInitializer {
         });
     }
 
-    private static int testWorldTicks, testReconnectAt;
+    private static int testWorldTicks;
 
     private static void testDone() {
         System.out.println("[Cwo] Test run finished");
@@ -326,7 +323,12 @@ public class CwoClient implements ClientModInitializer {
             testCheck("death point", WaypointManager.inWorld().stream().anyMatch(w -> w.name.equals("Last Death")));
             testShot("death");
         }
-        if (t == 585) {
+        if (t == 585) testDone();
+    }
+
+    /** 자동 테스트용: 끊김 화면의 다시 접속 버튼 */
+    private static void testReconnect(int t) {
+        if (t == 0) {
             //#if MC >= 1.20.2
             Reconnect.last = new net.minecraft.client.multiplayer.ServerData("Test", "localhost", net.minecraft.client.multiplayer.ServerData.Type.OTHER);
             //#else
@@ -335,11 +337,9 @@ public class CwoClient implements ClientModInitializer {
             Mc.setScreen(new net.minecraft.client.gui.screens.DisconnectedScreen(new net.minecraft.client.gui.screens.TitleScreen(),
                     Component.literal("Connection Lost"), Component.literal("Timed out")));
         }
-        if (t == 600) {
-            testShot("reconnect");
-            testClickWidget("Reconnect");
-            testReconnectAt = testTicks; // 누르면 월드에서 나가지므로 여기부터는 바깥 틱으로 셈
-        }
+        if (t == 20) testShot("reconnect");
+        if (t == 25) testClickWidget("Reconnect");
+        if (t == 80) testCheck("reconnect button", !(Mc.screen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen d) || !d.getTitle().getString().equals("Connection Lost"));
     }
 
     /** 자동 테스트용: 눈앞에 벽을 세우고 그 뒤에 이름표 달린 갑옷 거치대 */
