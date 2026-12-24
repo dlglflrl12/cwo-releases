@@ -213,6 +213,10 @@ public class CwoClient implements ClientModInitializer {
                 if (testTicks == 1160) testClick("sp");
                 if (testTicks == 1250) testClickWidget("Create New World");
                 if (testTicks > 1250 && client.player != null && client.level != null) testWorld(++testWorldTicks);
+                if (testReconnectAt > 0 && testTicks == testReconnectAt + 80) {
+                    testCheck("reconnect button", !(Mc.screen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen d) || !d.getTitle().getString().equals("Connection Lost"));
+                    testDone();
+                }
                 if (testTicks == 1250 + 20 * 240 && testWorldTicks < 60) { // 4분 안에 월드에 못 들어감
                     System.out.println("[Cwo] World test skipped, screen=" + Mc.screen());
                     testDone();
@@ -226,7 +230,7 @@ public class CwoClient implements ClientModInitializer {
         });
     }
 
-    private static int testWorldTicks;
+    private static int testWorldTicks, testReconnectAt;
 
     private static void testDone() {
         System.out.println("[Cwo] Test run finished");
@@ -279,7 +283,7 @@ public class CwoClient implements ClientModInitializer {
             SafeServers.testHost = "MC.Hypixel.net:25565";
         }
         if (t == 350) {
-            testCheck("safe mode off", !modules.get(Freelook.class).isEnabled() && !modules.get(dev.cwoclient.module.impl.ToggleSprint.class).isEnabled()
+            testCheck("safe mode off", !modules.get(Freelook.class).isEnabled() && modules.get(dev.cwoclient.module.impl.ToggleSprint.class).isEnabled()
                     && modules.get(Zoom.class).isEnabled() && !Mc.mc().options.keySprint.isDown());
             testCheck("safe mode keeps choice", modules.get(Freelook.class).save().get("enabled").getAsBoolean());
             testShot("safe-toast");
@@ -334,10 +338,7 @@ public class CwoClient implements ClientModInitializer {
         if (t == 600) {
             testShot("reconnect");
             testClickWidget("Reconnect");
-        }
-        if (t == 640) {
-            testCheck("reconnect button", !(Mc.screen() instanceof net.minecraft.client.gui.screens.DisconnectedScreen d) || !d.getTitle().getString().equals("Connection Lost"));
-            testDone();
+            testReconnectAt = testTicks; // 누르면 월드에서 나가지므로 여기부터는 바깥 틱으로 셈
         }
     }
 

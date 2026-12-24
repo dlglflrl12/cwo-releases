@@ -1,6 +1,7 @@
 package dev.cwoclient.module.impl;
 
 import dev.cwoclient.util.Mc;
+import dev.cwoclient.util.SafeServers;
 import dev.cwoclient.module.Category;
 import dev.cwoclient.module.TextHudModule;
 import dev.cwoclient.setting.BoolSetting;
@@ -14,7 +15,7 @@ public class ToggleSprint extends TextHudModule {
     private final BoolSetting showText = add(new BoolSetting("showText", "Show Status Text", true));
     private final BoolSetting showSneak = add(new BoolSetting("showSneak", "Show Sneaking", true)).showIf(showText::isOn);
 
-    private boolean toggled = true;
+    private boolean toggled = true, wasSafe;
 
     public ToggleSprint() {
         super("togglesprint", "Toggle Sprint", "Sprint without holding the sprint key", Category.UTILITY, false, 1f, 0.94f);
@@ -24,8 +25,12 @@ public class ToggleSprint extends TextHudModule {
 
     @Override
     public void onTick() {
+        // 하이픽셀은 저절로 달리는 것(auto-sprint)을 금지해서, 거기서는 달리기 키를 한 번 눌러야 켜짐
+        boolean safe = SafeServers.active();
+        if (safe && !wasSafe) toggled = false;
+        wasSafe = safe;
         if (mc.player == null || Mc.screen() != null) return;
-        if (mode.is("Toggle with Sprint Key")) {
+        if (safe || mode.is("Toggle with Sprint Key")) {
             while (mc.options.keySprint.consumeClick()) toggled = !toggled;
         } else {
             toggled = true;

@@ -15,15 +15,16 @@ import java.util.Set;
  */
 public final class SafeServers {
     /** 규칙에 이름이 나오거나 그 설명에 그대로 해당하는 것 */
-    private static final Set<String> RISKY = Set.of("freelook", "togglesprint", "waypoints", "autogg", "blockinfo", "reach", "nametags", "deathpoint");
+    private static final Set<String> RISKY = Set.of("freelook", "waypoints", "autogg", "blockinfo", "reach", "nametags", "deathpoint");
     /** 규칙에 분명히 적혀 있지 않은 것 (Strict 에서만 끔) */
-    private static final Set<String> UNCLEAR = Set.of("combo", "hitboxes", "fog", "time", "weather", "overlays", "chunkborders", "zoom", "light", "shulkertooltip", "iteminfo");
+    private static final Set<String> UNCLEAR = Set.of("togglesprint", "combo", "hitboxes", "fog", "time", "weather", "overlays", "chunkborders", "zoom", "light", "shulkertooltip", "iteminfo");
 
     private static boolean active;
     private static int announce; // 접속 화면이 끝난 뒤 알림을 띄우려고 기다리는 중 (끈 개수)
     /** 자동 검사용: 이 주소에 접속한 것처럼 */
     public static String testHost;
 
+    /* 토글 스프린트는 계속 쓸 수 있지만, 저절로 달리는 것(auto-sprint)은 금지라서 달리기 키로 켜야 함 — ToggleSprint 참고 */
     private SafeServers() {}
 
     /** 지금 하이픽셀이라 막는 중인지 */

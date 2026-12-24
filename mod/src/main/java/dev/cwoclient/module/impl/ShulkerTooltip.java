@@ -23,6 +23,8 @@ import net.minecraft.world.level.block.ShulkerBoxBlock;
 /** 셜커 상자(또는 안에 물건이 든 상자)에 마우스를 올리면 안에 든 것을 칸 그대로 보여줌 */
 public class ShulkerTooltip extends Module {
     private static final int CELL = 18, PAD = 5, SLOTS = 27;
+    /** 셜커 상자 색 (하양, 주황, 자홍, 하늘, 노랑, 연두, 분홍, 회색, 밝은 회색, 청록, 보라, 파랑, 갈색, 초록, 빨강, 검정). 어두운 배경에서 보이게 조금 밝힘 */
+    private static final int[] DYES = {0xF4F4F5, 0xF98B2B, 0xD15BC6, 0x5CB8E8, 0xFFD23F, 0x8FD14F, 0xF59BB8, 0x6B7280, 0xA8ACB3, 0x2BA7AD, 0x9B59D0, 0x5566D6, 0x9A6B42, 0x6E9140, 0xD0453E, 0x55555F};
 
     private final ModeSetting show = add(new ModeSetting("show", "Show", "Always", "Always", "Holding Shift"));
     private final BoolSetting hideList = add(new BoolSetting("hideList", "Hide Text List", true))
@@ -97,7 +99,7 @@ public class ShulkerTooltip extends Module {
         int edge = Ui.accentAlpha(0xB0);
         if (color.isOn() && stack.getItem() instanceof BlockItem b && b.getBlock() instanceof ShulkerBoxBlock box) {
             DyeColor d = box.getColor();
-            if (d != null) edge = 0xC0000000 | d.getTextColor() & 0xFFFFFF;
+            if (d != null) edge = 0xC0000000 | DYES[d.getId() & 15];
         }
         Draw.raise(g);
         Draw.raise(g);
