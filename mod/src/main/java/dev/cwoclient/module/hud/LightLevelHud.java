@@ -3,6 +3,7 @@ package dev.cwoclient.module.hud;
 import dev.cwoclient.gui.Ui;
 import dev.cwoclient.module.TextHudModule;
 import dev.cwoclient.setting.BoolSetting;
+import dev.cwoclient.util.Mc;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,7 @@ public class LightLevelHud extends TextHudModule {
     private final BoolSetting spawn = add(new BoolSetting("spawn", "Mob Warning", true))
             .desc("Says when it is dark enough for monsters to spawn where you stand");
 
-    private boolean dark;
+    private boolean dark, safeNow;
 
     public LightLevelHud() {
         super("light", "Light Level", "Brightness where you stand, and if mobs can spawn", false, 0f, 0.42f);
@@ -31,14 +32,16 @@ public class LightLevelHud extends TextHudModule {
             return null;
         }
         dark = block == 0;
+        long time = mc.level == null ? 0 : Math.floorMod(Mc.dayTime(), 24000L);
+        safeNow = skyLight >= 8 && (time < 13000 || time > 23500); // 하늘이 보이는 곳은 낮에는 안전
         List<String> out = new ArrayList<>();
         out.add(L("Light ") + block + (sky.isOn() ? L("  Sky ") + skyLight : ""));
-        if (spawn.isOn() && dark) out.add("Mobs can spawn");
+        if (spawn.isOn() && dark) out.add(safeNow ? "Mobs spawn at night" : "Mobs can spawn");
         return out;
     }
 
     @Override
     protected int lineColor(int index, String line) {
-        return dark ? Ui.DANGER : textColor.color();
+        return !dark ? textColor.color() : safeNow ? 0xFFFBBF24 : Ui.DANGER;
     }
 }
