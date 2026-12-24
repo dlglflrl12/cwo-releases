@@ -1,0 +1,562 @@
+[11:24:31] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.2 with Fabric Loader 0.20.1
+[11:24:31] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[11:24:31] [main/INFO] (FabricLoader) Loading 52 mods:
+	- cwoclient 1.0.1+26.2
+	- fabric-advancement-api-v1 1.0.1+58719a3b9e
+	- fabric-api 0.161.2+26.2
+	- fabric-api-base 2.0.5+ece063239e
+	- fabric-api-lookup-api-v1 2.0.19+11e1c9a39e
+	- fabric-biome-api-v1 18.0.7+c7bd5b8e9e
+	- fabric-block-api-v1 3.1.1+53515aab9e
+	- fabric-block-getter-api-v2 2.0.8+ec56b6019e
+	- fabric-client-gametest-api-v1 6.0.4+0f4f1dca9e
+	- fabric-command-api-v2 3.1.1+00cb03469e
+	- fabric-content-registries-v0 11.3.3+37b1aa249e
+	- fabric-convention-tags-v2 4.7.2+1f023a9e9e
+	- fabric-crash-report-info-v1 1.0.6+086d547a9e
+	- fabric-creative-tab-api-v1 5.0.16+6468574f9e
+	- fabric-data-attachment-api-v1 2.2.21+515ac5339e
+	- fabric-data-generation-api-v1 25.6.2+c0da0b829e
+	- fabric-debug-api-v1 1.0.3+c792624d9e
+	- fabric-dimensions-v1 5.1.13+515ac5339e
+	- fabric-entity-events-v1 5.0.6+06488ac19e
+	- fabric-events-interaction-v0 5.2.10+515ac5339e
+	- fabric-game-rule-api-v1 4.0.9+46a6d00c9e
+	- fabric-gametest-api-v1 4.0.24+4a7fa0819e
+	- fabric-item-api-v1 14.5.1+c68f6cbe9e
+	- fabric-key-mapping-api-v1 2.0.6+e2bdee789e
+	- fabric-lifecycle-events-v1 4.1.5+29b6eb019e
+	- fabric-loot-api-v3 3.0.18+06488ac19e
+	- fabric-menu-api-v1 2.0.19+086d547a9e
+	- fabric-message-api-v1 7.1.0+ee5cf7869e
+	- fabric-model-loading-api-v1 8.0.18+c80601bb9e
+	- fabric-networking-api-v1 6.3.6+7c7bbfe49e
+	- fabric-object-builder-api-v1 24.1.3+6fcd5f039e
+	- fabric-particles-v1 5.0.21+d1756aa99e
+	- fabric-permission-api-v1 1.0.7+42def1f39e
+	- fabric-recipe-api-v1 9.0.24+11e1c9a39e
+	- fabric-registry-sync-v0 7.1.3+c7bd5b8e9e
+	- fabric-renderer-api-v1 14.1.5+2b0d8a229e
+	- fabric-renderer-indigo 9.1.5+2b0d8a229e
+	- fabric-rendering-fluids-v1 6.0.5+06488ac19e
+	- fabric-rendering-v1 25.3.4+515ac5339e
+	- fabric-resource-conditions-api-v1 6.1.1+10e9a28b9e
+	- fabric-resource-loader-v0 3.3.21+4fc5413f9e
+	- fabric-resource-loader-v1 2.0.14+ae00412c9e
+	- fabric-screen-api-v1 5.2.2+5087f8249e
+	- fabric-serialization-api-v1 2.0.5+11a26f319e
+	- fabric-sound-api-v1 2.0.6+11a26f319e
+	- fabric-tag-api-v1 2.1.5+515ac5339e
+	- fabric-transfer-api-v1 8.0.14+11dbb7d79e
+	- fabric-transitive-access-wideners-v1 8.1.5+67c847259e
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.2
+	- mixinextras 0.5.5
+[11:24:31] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[11:24:33] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[11:24:35] [Datafixer Bootstrap #0/INFO] (Minecraft) 295 Datafixer optimizations took 618 milliseconds
+[11:24:41] [Render thread/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[11:24:41] [Render thread/INFO] (Minecraft) Setting user: Player238
+[11:24:41] [Render thread/INFO] (Indigo) [Indigo] Registering Indigo renderer!
+[11:24:41] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Connected to the launcher (accounts)
+[11:24:42] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.4.1-snapshot
+[11:24:42] [Render thread/INFO] (Minecraft) Using graphics backend OpenGL, using drivers: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[11:24:42] [Render thread/INFO] (Minecraft) Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (Mesa)
+[11:24:42] [Render thread/INFO] (Minecraft) Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[11:24:43] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at knot//com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:82)
+	at knot//com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:19)
+	at knot//com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41)
+	at knot//net.minecraft.client.GameNarrator.<init>(GameNarrator.java:20)
+	at knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:733)
+	at knot//net.minecraft.client.main.Main.main(Main.java:278)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/cwo-releases/cwo-releases/mod/build/classes/java/main:/home/runner/work/cwo-releases/cwo-releases/mod/build/resources/main:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-loader-0.20.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.161.2+26.2/8f9e9b7263127296ff1c607b3944138599ce9919/fabric-api-0.161.2+26.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.5/d1055b99c0ab08a8403fe2da3d79ca28e6340a76/mixinextras-fabric-0.5.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/dev-launch-injector/0.2.1+build.8/da8bef7e6e2f952da707f282bdb46882a0fce5e3/dev-launch-injector-0.2.1+build.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-log4j-util/1.0.2/ef0b3fb613356feb75a67d54f2fad6f03a006648/fabric-log4j-util-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/at.yawk.lz4/lz4-java/1.10.1/f541d7f910fe3d76f38f799c507c48cc81b12ecb/lz4-java-1.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.azure/azure-json/1.4.0/fcc1d354dbc3e0300e5276b1bf124d0247799cd8/azure-json-1.4.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.9.0/3224870731860cfcd7744581a05b559e94291e7/oshi-core-6.9.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.14.0/efc0e34ede4e3204eaefb84a00e55e8c86634382/gson-2.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.6.0-jre/c376b13067cc99a5774403530953f7b05a91e218/guava-33.6.0-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/78.3/6a851a53bb1f25689fc418dcc8935b0d93580adf/icu4j-78.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.microsoft.azure/msal4j/1.24.1/c233f2d047b9755f7041adf21a858c680e4c9242/msal4j-1.24.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/9.0.75/d61056a234d5e4b272e09d59b0713f80d6c0b6af/authlib-9.0.75.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/10.0.21/b6b2ae770c02e0c1eb90f9985b151e9085a38d0b/datafixerupper-10.0.21.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/a3fb649b2e2b2288d2978f0b0bc3d83f62809d1e/jtracy-1.0.37.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/e1b4395227af41195da9e2ead13c48ee0b7d31cd/jtracy-1.0.37-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.7.12/351cea64a5233361327d8d54c44277041beed97f/logging-1.7.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.19.12/2e517a75c79d34d32de2b5d68422150836c2133e/text2speech-1.19.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.22.0/6b3eb4beb7058c2a638f5f17bcb388649fd339dd/commons-codec-1.22.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.20.0/36f3474daec2849c149e877614e7f979b2082cd2/commons-io-2.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.2.15.Final/2beb620803bf871cda2dd5d46b8f831e8015dd34/netty-buffer-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.15.Final/e97149fdd5fb04858efa90e314651c8d700dc68b/netty-codec-base-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-compression/4.2.15.Final/89fc4a20b7ae6af974304b1695405e62c4f9b16d/netty-codec-compression-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-http/4.2.15.Final/e611826aa054371bb9a17f27bdb05755a4cac5f0/netty-codec-http-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.2.15.Final/7222492c1af9c2d4d78d521eea340a619e242fda/netty-common-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.2.15.Final/d5344afd1148e3b9927a74be019605ebb0937a93/netty-handler-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.2.15.Final/b961a16d379b508b473e064ba06842bba280f4e3/netty-resolver-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.2.15.Final/44bafba9c9993800e955b365bba4981326f3f3b1/netty-transport-classes-epoll-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-kqueue/4.2.15.Final/f248656bb907607c5a41c7b61fd918a97db79250/netty-transport-classes-kqueue-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.15.Final/cccd31f2c8e966ab1e7a4d2293c8a3965628fe73/netty-transport-native-epoll-4.2.15.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.15.Final/ce256127f8ed3f076756f1f4dcb5877d65d1f1c2/netty-transport-native-epoll-4.2.15.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.2.15.Final/efb6943b4de9e0226a5ac35330f232605424af02/netty-transport-native-unix-common-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.2.15.Final/a000c3a6196ee40207b73ac619dcb339409dd62f/netty-transport-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.18/a6cff377eecc19c2037bf31568a6d7106b50ba1f/fastutil-8.5.18.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.17.0/a4934c44d25a9d8c2ddf4203affd20330cb3426f/jna-platform-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.28.0/e482f2c7a88dac3c497e96aa420b6a769f59c8d7/commons-compress-1.28.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.20.0/65897b3e5731220962e659e001904af3c3cbeba9/commons-lang3-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.26.0/ad52af0ecf054a7e3f275a2e180ee06d9c490951/log4j-api-2.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.26.0/d267ca60b27ddb075e0b4e75e7875859717bf85f/log4j-core-2.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.26.0/668c0f0e813d83f00a7182533aa658ec7e7a0a0d/log4j-slf4j2-impl-2.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.0/7425a601c1c7ec76645a78d22b8c6a627edee507/jspecify-1.0.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/adc701da456af7e4efd08385e55428ce986739e8/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/a6df23d807a883883eda82941b7d0dc31813259/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.4.1/a782b1ddd175c9107bf300fd92920579ea65e2a4/lwjgl-glfw-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.4.1/23cdf7655ce9f3b27ad90f08e73345e0d5b46362/lwjgl-glfw-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.4.1/16b663092854fc6adfe0a941e61cae2bb2e437b6/lwjgl-jemalloc-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.4.1/b83c82d941f2e624d150d6d1e2efcf4ea49ff8ea/lwjgl-jemalloc-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.4.1/8508bd60589de0539aa465b78fcf838efd07ae9a/lwjgl-openal-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.4.1/dbff577119266cd4312e4eb9cc2b171407c56360/lwjgl-openal-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.4.1/830412cab823c029cda6b9729f9d2ed36cf79959/lwjgl-opengl-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.4.1/b750599f0e75ddb19f1d0fe993f3011334b710ae/lwjgl-opengl-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-shaderc/3.4.1/5c02c88f0d879529014c78463b76f43fdecfd272/lwjgl-shaderc-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-shaderc/3.4.1/4289bdfa998c4afcdfa7c6925baf50e938113188/lwjgl-shaderc-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-spvc/3.4.1/188553592e97b5ab2dba54a1b403ee80b48dad4c/lwjgl-spvc-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-spvc/3.4.1/6ea8d9edcfcc5664d14e11b9a37a1a900783584a/lwjgl-spvc-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.4.1/f077c3dafc31924fbe8acb0b913f08977ba27f8e/lwjgl-stb-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.4.1/7e1cfae909da6c68f3cb6073a9bfeb6c90e82a57/lwjgl-stb-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.4.1/562697d40dbd2ed0424bf24dcf65d51170f81adf/lwjgl-tinyfd-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.4.1/fc6a72690afc8defb60d82ad1de64dd8f537154c/lwjgl-tinyfd-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-vma/3.4.1/2c54ce10154feb1ede4d23c5947438cdbfdcc003/lwjgl-vma-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-vma/3.4.1/1d5d00e4abed992e0850aa970d338453ebbd3e0c/lwjgl-vma-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-vulkan/3.4.1/d0601fdc38890755e5638048c14cc0f7b990964b/lwjgl-vulkan-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.1/129e06a04f93992cb2a45172435b21fc4b60dd7d/lwjgl-3.4.1-unsafe.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.1/2734e106bd95db49fe0da8cf8bf7fd96475c436c/lwjgl-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.17/d9e58ac9c7779ba3bf8142aff6c830617a7fe60f/slf4j-api-2.0.17.jar:/home/runner/work/cwo-releases/cwo-releases/mod/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-a8e9c7b123/26.2/minecraft-merged-a8e9c7b123-26.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.15.Final/4245380831515fb4eca18d32477a27fbb8f7b8f4/netty-transport-native-kqueue-4.2.15.Final-osx-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.15.Final/8ea0ef3eb716d821332e4b4926825a4b7c1a6d38/netty-transport-native-kqueue-4.2.15.Final-osx-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-advancement-api-v1/1.0.1+58719a3b9e/dd5c919932489a140b9a6642f1989b527dc18de1/fabric-advancement-api-v1-1.0.1+58719a3b9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transfer-api-v1/8.0.14+11dbb7d79e/1eda4a36dabcda4bd612897445536f2dd8c92129/fabric-transfer-api-v1-8.0.14+11dbb7d79e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-lookup-api-v1/2.0.19+11e1c9a39e/325b51d598a1131287c0074eb4a0fe619e4e8b7c/fabric-api-lookup-api-v1-2.0.19+11e1c9a39e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-block-api-v1/3.1.1+53515aab9e/77a2d0c5386ceca2356532e2a5c42f836e7578e6/fabric-block-api-v1-3.1.1+53515aab9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-command-api-v2/3.1.1+00cb03469e/c69470cd3d4d76629862aa7de760418e201e01ba/fabric-command-api-v2-3.1.1+00cb03469e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-content-registries-v0/11.3.3+37b1aa249e/2dd0eb56b588ba6173652ee7ebf6611bf3825df4/fabric-content-registries-v0-11.3.3+37b1aa249e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-data-generation-api-v1/25.6.2+c0da0b829e/1c2e7001027f53f16ba9a05e157ae11f64935f4c/fabric-data-generation-api-v1-25.6.2+c0da0b829e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-convention-tags-v2/4.7.2+1f023a9e9e/276eb9b766ba9fa51a55e3f2a8182363fe55fa0f/fabric-convention-tags-v2-4.7.2+1f023a9e9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-creative-tab-api-v1/5.0.16+6468574f9e/7afaee3e68ada0f9b58bf1932d19a1a7a252e055/fabric-creative-tab-api-v1-5.0.16+6468574f9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-data-attachment-api-v1/2.2.21+515ac5339e/e7cbf42bc4051a762e8794bce992bab8e92482d/fabric-data-attachment-api-v1-2.2.21+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-debug-api-v1/1.0.3+c792624d9e/257255c637c33308b51652d700c6ac5a8fd8361c/fabric-debug-api-v1-1.0.3+c792624d9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-dimensions-v1/5.1.13+515ac5339e/50db1624b52bf17787fbc8e16007e03d680652ce/fabric-dimensions-v1-5.1.13+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-entity-events-v1/5.0.6+06488ac19e/6bd68108dc3b9c105af545fd64faf170df0c4ce4/fabric-entity-events-v1-5.0.6+06488ac19e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-events-interaction-v0/5.2.10+515ac5339e/487c4e219bf7d55d302a70d125ae52e187dd6dea/fabric-events-interaction-v0-5.2.10+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-game-rule-api-v1/4.0.9+46a6d00c9e/428d66be716443e93d399c0573187284cad264c8/fabric-game-rule-api-v1-4.0.9+46a6d00c9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-gametest-api-v1/4.0.24+4a7fa0819e/51c01601f594571a2de2cd9e2a247bc6a048fad4/fabric-gametest-api-v1-4.0.24+4a7fa0819e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-item-api-v1/14.5.1+c68f6cbe9e/77ea6cc579837b7eb1dfc9de50f598035d07f35/fabric-item-api-v1-14.5.1+c68f6cbe9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-recipe-api-v1/9.0.24+11e1c9a39e/dfe7143796fc9b8bbb70358b270badb73ae8d599/fabric-recipe-api-v1-9.0.24+11e1c9a39e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-model-loading-api-v1/8.0.18+c80601bb9e/91e01851300f1d812b42670616409f8e42543ed3/fabric-model-loading-api-v1-8.0.18+c80601bb9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-indigo/9.1.5+2b0d8a229e/60683741edbcb010e032157bef3f237aa31ab433/fabric-renderer-indigo-9.1.5+2b0d8a229e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-api-v1/14.1.5+2b0d8a229e/3e981b3bc3b1f9c8a5e29faf5b10e6e9b8e29db4/fabric-renderer-api-v1-14.1.5+2b0d8a229e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-rendering-v1/25.3.4+515ac5339e/80beacbe9abe2ab6515a64b855170c190ca1b67a/fabric-rendering-v1-25.3.4+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-lifecycle-events-v1/4.1.5+29b6eb019e/515e569360947d0f91ed9bd7eaf157d044e57555/fabric-lifecycle-events-v1-4.1.5+29b6eb019e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-loot-api-v3/3.0.18+06488ac19e/20a80450c622457c88d1a0f1c69b0d8c0d4e1d72/fabric-loot-api-v3-3.0.18+06488ac19e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-menu-api-v1/2.0.19+086d547a9e/dce96802fb55a50df5d226cbc5e6dcded37e0760/fabric-menu-api-v1-2.0.19+086d547a9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-message-api-v1/7.1.0+ee5cf7869e/e8b331bd50319c89f54baf480b81392c4cfef902/fabric-message-api-v1-7.1.0+ee5cf7869e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-client-gametest-api-v1/6.0.4+0f4f1dca9e/dc6c7c0a43bed89d4a9a6aa93660d194bd4bce3d/fabric-client-gametest-api-v1-6.0.4+0f4f1dca9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.21+d1756aa99e/4c797647e3ad99a3ab760b1ca5956f40636843a3/fabric-particles-v1-5.0.21+d1756aa99e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-object-builder-api-v1/24.1.3+6fcd5f039e/f0b960f992a02abad8fd9396e32087f64a3336a7/fabric-object-builder-api-v1-24.1.3+6fcd5f039e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-registry-sync-v0/7.1.3+c7bd5b8e9e/f4ef44b517e760c6276cb5249d364b1e4fc7f996/fabric-registry-sync-v0-7.1.3+c7bd5b8e9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-networking-api-v1/6.3.6+7c7bbfe49e/e535cd4d92b96df9bde52d95a1cf55db58b37f0/fabric-networking-api-v1-6.3.6+7c7bbfe49e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-permission-api-v1/1.0.7+42def1f39e/74189ea223e35a6d65ce91fb10ebe379838cff68/fabric-permission-api-v1-1.0.7+42def1f39e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-rendering-fluids-v1/6.0.5+06488ac19e/969c4929e005b49e03a7dec6f255d741c094eddf/fabric-rendering-fluids-v1-6.0.5+06488ac19e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-tag-api-v1/2.1.5+515ac5339e/2249233bbb7f30377271e9ca955a642a66e826b9/fabric-tag-api-v1-2.1.5+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-loader-v0/3.3.21+4fc5413f9e/7a6ba22541a7a8b8ecfc60a8307cb422311a042a/fabric-resource-loader-v0-3.3.21+4fc5413f9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-loader-v1/2.0.14+ae00412c9e/4cbc0f1a6fd08c352cdfe76413db75a97e59e0b4/fabric-resource-loader-v1-2.0.14+ae00412c9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-screen-api-v1/5.2.2+5087f8249e/fb6138640e21444bb1eb841d6f907889b89e7b30/fabric-screen-api-v1-5.2.2+5087f8249e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-base/2.0.5+ece063239e/1a8434b62cc498a9abda48ed70aff2a482ba9085/fabric-api-base-2.0.5+ece063239e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-biome-api-v1/18.0.7+c7bd5b8e9e/632a1cee5b913e68dbb1f2a7ac583348a74b066c/fabric-biome-api-v1-18.0.7+c7bd5b8e9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-block-getter-api-v2/2.0.8+ec56b6019e/c2e84b3d8836c99bc11d3de2a20987042519f0e7/fabric-block-getter-api-v2-2.0.8+ec56b6019e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-crash-report-info-v1/1.0.6+086d547a9e/74d515feb99c60274fae7b3f3ea5e8215f664b71/fabric-crash-report-info-v1-1.0.6+086d547a9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-key-mapping-api-v1/2.0.6+e2bdee789e/356c5a84a6c72e089e8facf56c0de54bb695a2da/fabric-key-mapping-api-v1-2.0.6+e2bdee789e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-conditions-api-v1/6.1.1+10e9a28b9e/ca8f8025bf711902f8f1e6eb1c2d8d6579e9c703/fabric-resource-conditions-api-v1-6.1.1+10e9a28b9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-serialization-api-v1/2.0.5+11a26f319e/6360a0fa414528423537ce5dd12ad7bc2293797e/fabric-serialization-api-v1-2.0.5+11a26f319e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-sound-api-v1/2.0.6+11a26f319e/e20422f592b06d7957e6569f3bd02c151b1e5a94/fabric-sound-api-v1-2.0.6+11a26f319e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transitive-access-wideners-v1/8.1.5+67c847259e/dfc84708c8d7ea1a9438389214c3ab12fae99d6f/fabric-transitive-access-wideners-v1-8.1.5+67c847259e.jar)
+	at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325)
+	at knot//com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481)
+	at knot//com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423)
+	at knot//com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:80)
+	... 9 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot//com.sun.jna.Native.open(Native Method)
+		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213)
+		... 12 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot//com.sun.jna.Native.open(Native Method)
+		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226)
+		... 12 more
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/cwo-releases/cwo-releases/mod/build/classes/java/main:/home/runner/work/cwo-releases/cwo-releases/mod/build/resources/main:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-loader-0.20.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.161.2+26.2/8f9e9b7263127296ff1c607b3944138599ce9919/fabric-api-0.161.2+26.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.5/d1055b99c0ab08a8403fe2da3d79ca28e6340a76/mixinextras-fabric-0.5.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/dev-launch-injector/0.2.1+build.8/da8bef7e6e2f952da707f282bdb46882a0fce5e3/dev-launch-injector-0.2.1+build.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-log4j-util/1.0.2/ef0b3fb613356feb75a67d54f2fad6f03a006648/fabric-log4j-util-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/at.yawk.lz4/lz4-java/1.10.1/f541d7f910fe3d76f38f799c507c48cc81b12ecb/lz4-java-1.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.azure/azure-json/1.4.0/fcc1d354dbc3e0300e5276b1bf124d0247799cd8/azure-json-1.4.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.9.0/3224870731860cfcd7744581a05b559e94291e7/oshi-core-6.9.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.14.0/efc0e34ede4e3204eaefb84a00e55e8c86634382/gson-2.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.6.0-jre/c376b13067cc99a5774403530953f7b05a91e218/guava-33.6.0-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/78.3/6a851a53bb1f25689fc418dcc8935b0d93580adf/icu4j-78.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.microsoft.azure/msal4j/1.24.1/c233f2d047b9755f7041adf21a858c680e4c9242/msal4j-1.24.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/9.0.75/d61056a234d5e4b272e09d59b0713f80d6c0b6af/authlib-9.0.75.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/10.0.21/b6b2ae770c02e0c1eb90f9985b151e9085a38d0b/datafixerupper-10.0.21.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/a3fb649b2e2b2288d2978f0b0bc3d83f62809d1e/jtracy-1.0.37.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/e1b4395227af41195da9e2ead13c48ee0b7d31cd/jtracy-1.0.37-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.7.12/351cea64a5233361327d8d54c44277041beed97f/logging-1.7.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.19.12/2e517a75c79d34d32de2b5d68422150836c2133e/text2speech-1.19.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.22.0/6b3eb4beb7058c2a638f5f17bcb388649fd339dd/commons-codec-1.22.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.20.0/36f3474daec2849c149e877614e7f979b2082cd2/commons-io-2.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.2.15.Final/2beb620803bf871cda2dd5d46b8f831e8015dd34/netty-buffer-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.15.Final/e97149fdd5fb04858efa90e314651c8d700dc68b/netty-codec-base-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-compression/4.2.15.Final/89fc4a20b7ae6af974304b1695405e62c4f9b16d/netty-codec-compression-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-http/4.2.15.Final/e611826aa054371bb9a17f27bdb05755a4cac5f0/netty-codec-http-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.2.15.Final/7222492c1af9c2d4d78d521eea340a619e242fda/netty-common-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.2.15.Final/d5344afd1148e3b9927a74be019605ebb0937a93/netty-handler-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.2.15.Final/b961a16d379b508b473e064ba06842bba280f4e3/netty-resolver-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.2.15.Final/44bafba9c9993800e955b365bba4981326f3f3b1/netty-transport-classes-epoll-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-kqueue/4.2.15.Final/f248656bb907607c5a41c7b61fd918a97db79250/netty-transport-classes-kqueue-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.15.Final/cccd31f2c8e966ab1e7a4d2293c8a3965628fe73/netty-transport-native-epoll-4.2.15.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.15.Final/ce256127f8ed3f076756f1f4dcb5877d65d1f1c2/netty-transport-native-epoll-4.2.15.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.2.15.Final/efb6943b4de9e0226a5ac35330f232605424af02/netty-transport-native-unix-common-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.2.15.Final/a000c3a6196ee40207b73ac619dcb339409dd62f/netty-transport-4.2.15.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.18/a6cff377eecc19c2037bf31568a6d7106b50ba1f/fastutil-8.5.18.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.17.0/a4934c44d25a9d8c2ddf4203affd20330cb3426f/jna-platform-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.28.0/e482f2c7a88dac3c497e96aa420b6a769f59c8d7/commons-compress-1.28.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.20.0/65897b3e5731220962e659e001904af3c3cbeba9/commons-lang3-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.26.0/ad52af0ecf054a7e3f275a2e180ee06d9c490951/log4j-api-2.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.26.0/d267ca60b27ddb075e0b4e75e7875859717bf85f/log4j-core-2.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.26.0/668c0f0e813d83f00a7182533aa658ec7e7a0a0d/log4j-slf4j2-impl-2.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.0/7425a601c1c7ec76645a78d22b8c6a627edee507/jspecify-1.0.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/adc701da456af7e4efd08385e55428ce986739e8/lwjgl-freetype-3.4.1-mojang-2.15.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.4.1-mojang-2.15.0.3/a6df23d807a883883eda82941b7d0dc31813259/lwjgl-freetype-3.4.1-mojang-2.15.0.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.4.1/a782b1ddd175c9107bf300fd92920579ea65e2a4/lwjgl-glfw-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.4.1/23cdf7655ce9f3b27ad90f08e73345e0d5b46362/lwjgl-glfw-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.4.1/16b663092854fc6adfe0a941e61cae2bb2e437b6/lwjgl-jemalloc-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.4.1/b83c82d941f2e624d150d6d1e2efcf4ea49ff8ea/lwjgl-jemalloc-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.4.1/8508bd60589de0539aa465b78fcf838efd07ae9a/lwjgl-openal-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.4.1/dbff577119266cd4312e4eb9cc2b171407c56360/lwjgl-openal-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.4.1/830412cab823c029cda6b9729f9d2ed36cf79959/lwjgl-opengl-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.4.1/b750599f0e75ddb19f1d0fe993f3011334b710ae/lwjgl-opengl-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-shaderc/3.4.1/5c02c88f0d879529014c78463b76f43fdecfd272/lwjgl-shaderc-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-shaderc/3.4.1/4289bdfa998c4afcdfa7c6925baf50e938113188/lwjgl-shaderc-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-spvc/3.4.1/188553592e97b5ab2dba54a1b403ee80b48dad4c/lwjgl-spvc-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-spvc/3.4.1/6ea8d9edcfcc5664d14e11b9a37a1a900783584a/lwjgl-spvc-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.4.1/f077c3dafc31924fbe8acb0b913f08977ba27f8e/lwjgl-stb-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.4.1/7e1cfae909da6c68f3cb6073a9bfeb6c90e82a57/lwjgl-stb-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.4.1/562697d40dbd2ed0424bf24dcf65d51170f81adf/lwjgl-tinyfd-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.4.1/fc6a72690afc8defb60d82ad1de64dd8f537154c/lwjgl-tinyfd-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-vma/3.4.1/2c54ce10154feb1ede4d23c5947438cdbfdcc003/lwjgl-vma-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-vma/3.4.1/1d5d00e4abed992e0850aa970d338453ebbd3e0c/lwjgl-vma-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-vulkan/3.4.1/d0601fdc38890755e5638048c14cc0f7b990964b/lwjgl-vulkan-3.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.1/129e06a04f93992cb2a45172435b21fc4b60dd7d/lwjgl-3.4.1-unsafe.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.1/2734e106bd95db49fe0da8cf8bf7fd96475c436c/lwjgl-3.4.1-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.17/d9e58ac9c7779ba3bf8142aff6c830617a7fe60f/slf4j-api-2.0.17.jar:/home/runner/work/cwo-releases/cwo-releases/mod/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-a8e9c7b123/26.2/minecraft-merged-a8e9c7b123-26.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.15.Final/4245380831515fb4eca18d32477a27fbb8f7b8f4/netty-transport-native-kqueue-4.2.15.Final-osx-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-kqueue/4.2.15.Final/8ea0ef3eb716d821332e4b4926825a4b7c1a6d38/netty-transport-native-kqueue-4.2.15.Final-osx-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-advancement-api-v1/1.0.1+58719a3b9e/dd5c919932489a140b9a6642f1989b527dc18de1/fabric-advancement-api-v1-1.0.1+58719a3b9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transfer-api-v1/8.0.14+11dbb7d79e/1eda4a36dabcda4bd612897445536f2dd8c92129/fabric-transfer-api-v1-8.0.14+11dbb7d79e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-lookup-api-v1/2.0.19+11e1c9a39e/325b51d598a1131287c0074eb4a0fe619e4e8b7c/fabric-api-lookup-api-v1-2.0.19+11e1c9a39e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-block-api-v1/3.1.1+53515aab9e/77a2d0c5386ceca2356532e2a5c42f836e7578e6/fabric-block-api-v1-3.1.1+53515aab9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-command-api-v2/3.1.1+00cb03469e/c69470cd3d4d76629862aa7de760418e201e01ba/fabric-command-api-v2-3.1.1+00cb03469e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-content-registries-v0/11.3.3+37b1aa249e/2dd0eb56b588ba6173652ee7ebf6611bf3825df4/fabric-content-registries-v0-11.3.3+37b1aa249e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-data-generation-api-v1/25.6.2+c0da0b829e/1c2e7001027f53f16ba9a05e157ae11f64935f4c/fabric-data-generation-api-v1-25.6.2+c0da0b829e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-convention-tags-v2/4.7.2+1f023a9e9e/276eb9b766ba9fa51a55e3f2a8182363fe55fa0f/fabric-convention-tags-v2-4.7.2+1f023a9e9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-creative-tab-api-v1/5.0.16+6468574f9e/7afaee3e68ada0f9b58bf1932d19a1a7a252e055/fabric-creative-tab-api-v1-5.0.16+6468574f9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-data-attachment-api-v1/2.2.21+515ac5339e/e7cbf42bc4051a762e8794bce992bab8e92482d/fabric-data-attachment-api-v1-2.2.21+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-debug-api-v1/1.0.3+c792624d9e/257255c637c33308b51652d700c6ac5a8fd8361c/fabric-debug-api-v1-1.0.3+c792624d9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-dimensions-v1/5.1.13+515ac5339e/50db1624b52bf17787fbc8e16007e03d680652ce/fabric-dimensions-v1-5.1.13+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-entity-events-v1/5.0.6+06488ac19e/6bd68108dc3b9c105af545fd64faf170df0c4ce4/fabric-entity-events-v1-5.0.6+06488ac19e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-events-interaction-v0/5.2.10+515ac5339e/487c4e219bf7d55d302a70d125ae52e187dd6dea/fabric-events-interaction-v0-5.2.10+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-game-rule-api-v1/4.0.9+46a6d00c9e/428d66be716443e93d399c0573187284cad264c8/fabric-game-rule-api-v1-4.0.9+46a6d00c9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-gametest-api-v1/4.0.24+4a7fa0819e/51c01601f594571a2de2cd9e2a247bc6a048fad4/fabric-gametest-api-v1-4.0.24+4a7fa0819e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-item-api-v1/14.5.1+c68f6cbe9e/77ea6cc579837b7eb1dfc9de50f598035d07f35/fabric-item-api-v1-14.5.1+c68f6cbe9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-recipe-api-v1/9.0.24+11e1c9a39e/dfe7143796fc9b8bbb70358b270badb73ae8d599/fabric-recipe-api-v1-9.0.24+11e1c9a39e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-model-loading-api-v1/8.0.18+c80601bb9e/91e01851300f1d812b42670616409f8e42543ed3/fabric-model-loading-api-v1-8.0.18+c80601bb9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-indigo/9.1.5+2b0d8a229e/60683741edbcb010e032157bef3f237aa31ab433/fabric-renderer-indigo-9.1.5+2b0d8a229e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-api-v1/14.1.5+2b0d8a229e/3e981b3bc3b1f9c8a5e29faf5b10e6e9b8e29db4/fabric-renderer-api-v1-14.1.5+2b0d8a229e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-rendering-v1/25.3.4+515ac5339e/80beacbe9abe2ab6515a64b855170c190ca1b67a/fabric-rendering-v1-25.3.4+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-lifecycle-events-v1/4.1.5+29b6eb019e/515e569360947d0f91ed9bd7eaf157d044e57555/fabric-lifecycle-events-v1-4.1.5+29b6eb019e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-loot-api-v3/3.0.18+06488ac19e/20a80450c622457c88d1a0f1c69b0d8c0d4e1d72/fabric-loot-api-v3-3.0.18+06488ac19e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-menu-api-v1/2.0.19+086d547a9e/dce96802fb55a50df5d226cbc5e6dcded37e0760/fabric-menu-api-v1-2.0.19+086d547a9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-message-api-v1/7.1.0+ee5cf7869e/e8b331bd50319c89f54baf480b81392c4cfef902/fabric-message-api-v1-7.1.0+ee5cf7869e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-client-gametest-api-v1/6.0.4+0f4f1dca9e/dc6c7c0a43bed89d4a9a6aa93660d194bd4bce3d/fabric-client-gametest-api-v1-6.0.4+0f4f1dca9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-particles-v1/5.0.21+d1756aa99e/4c797647e3ad99a3ab760b1ca5956f40636843a3/fabric-particles-v1-5.0.21+d1756aa99e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-object-builder-api-v1/24.1.3+6fcd5f039e/f0b960f992a02abad8fd9396e32087f64a3336a7/fabric-object-builder-api-v1-24.1.3+6fcd5f039e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-registry-sync-v0/7.1.3+c7bd5b8e9e/f4ef44b517e760c6276cb5249d364b1e4fc7f996/fabric-registry-sync-v0-7.1.3+c7bd5b8e9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-networking-api-v1/6.3.6+7c7bbfe49e/e535cd4d92b96df9bde52d95a1cf55db58b37f0/fabric-networking-api-v1-6.3.6+7c7bbfe49e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-permission-api-v1/1.0.7+42def1f39e/74189ea223e35a6d65ce91fb10ebe379838cff68/fabric-permission-api-v1-1.0.7+42def1f39e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-rendering-fluids-v1/6.0.5+06488ac19e/969c4929e005b49e03a7dec6f255d741c094eddf/fabric-rendering-fluids-v1-6.0.5+06488ac19e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-tag-api-v1/2.1.5+515ac5339e/2249233bbb7f30377271e9ca955a642a66e826b9/fabric-tag-api-v1-2.1.5+515ac5339e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-loader-v0/3.3.21+4fc5413f9e/7a6ba22541a7a8b8ecfc60a8307cb422311a042a/fabric-resource-loader-v0-3.3.21+4fc5413f9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-loader-v1/2.0.14+ae00412c9e/4cbc0f1a6fd08c352cdfe76413db75a97e59e0b4/fabric-resource-loader-v1-2.0.14+ae00412c9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-screen-api-v1/5.2.2+5087f8249e/fb6138640e21444bb1eb841d6f907889b89e7b30/fabric-screen-api-v1-5.2.2+5087f8249e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api-base/2.0.5+ece063239e/1a8434b62cc498a9abda48ed70aff2a482ba9085/fabric-api-base-2.0.5+ece063239e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-biome-api-v1/18.0.7+c7bd5b8e9e/632a1cee5b913e68dbb1f2a7ac583348a74b066c/fabric-biome-api-v1-18.0.7+c7bd5b8e9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-block-getter-api-v2/2.0.8+ec56b6019e/c2e84b3d8836c99bc11d3de2a20987042519f0e7/fabric-block-getter-api-v2-2.0.8+ec56b6019e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-crash-report-info-v1/1.0.6+086d547a9e/74d515feb99c60274fae7b3f3ea5e8215f664b71/fabric-crash-report-info-v1-1.0.6+086d547a9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-key-mapping-api-v1/2.0.6+e2bdee789e/356c5a84a6c72e089e8facf56c0de54bb695a2da/fabric-key-mapping-api-v1-2.0.6+e2bdee789e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-resource-conditions-api-v1/6.1.1+10e9a28b9e/ca8f8025bf711902f8f1e6eb1c2d8d6579e9c703/fabric-resource-conditions-api-v1-6.1.1+10e9a28b9e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-serialization-api-v1/2.0.5+11a26f319e/6360a0fa414528423537ce5dd12ad7bc2293797e/fabric-serialization-api-v1-2.0.5+11a26f319e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-sound-api-v1/2.0.6+11a26f319e/e20422f592b06d7957e6569f3bd02c151b1e5a94/fabric-sound-api-v1-2.0.6+11a26f319e.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-transitive-access-wideners-v1/8.1.5+67c847259e/dfc84708c8d7ea1a9438389214c3ab12fae99d6f/fabric-transitive-access-wideners-v1-8.1.5+67c847259e.jar)
+		at knot//com.sun.jna.Native.extractFromResourcePath(Native.java:1141)
+		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297)
+		... 12 more
+[11:24:43] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[11:24:43] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, cwoclient, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.enchantment.Enchantment$Builder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SmithingTransformRecipeBuilder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientAdvancements
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.crafting.RecipeMap
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.config.SynchronizeRegistriesTask
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.MappedRegistry$3
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.RecipeProvider
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.LevelChunkSection$1BlockCounter
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.configuration.ServerboundSelectKnownPacks
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.RenderSectionRegion
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.players.PlayerList
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.state.EntityRenderState
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.MappedRegistry$2
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.BlockItemTagAppender
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.data.models.ModelProvider
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.Swim
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.MultiPlayerGameMode
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.BlockBreakingRenderState
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.layers.CapeLayer
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.alchemy.PotionBrewing$Builder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.ServerAdvancementManager
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.RegistryDataCollector$ContentsCollector
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.ModelBakery$BakingResult
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.HumanoidMobRenderer
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootPool
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerLoginPacketListenerImpl
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.execution.CommandQueueEntry
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.KnownPacksManager
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerLevel$EntityCallbacks
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootTable$Builder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.EntityRenderers
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.resources.RegistryDataLoader
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.gametest.framework.GameTestServer
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.RegistrySynchronization
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$RuleList
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.ConnectScreen
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.CompoundContainer
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagAppender$1
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.PacketEncoder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.SubmitNodeCollection
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.components.toasts.AdvancementToast
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SimpleCookingRecipeBuilder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SpecialRecipeBuilder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.GameRuleCommand$1
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.block.entity.FuelValues
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.ReloadableServerRegistries
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.ItemEntityRenderer
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel$SharedBakedState
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.ShapedRecipeBuilder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.packs.TransferableSelectionList$PackEntry
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkHolder
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.CommandSourceStack
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientSuggestionProvider
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.state.EntityRenderState$LeashState
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkMap
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.StagedVertexBuffer$Draw
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.component.DataComponentInitializers$1
+[11:24:43] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.PacketDecoder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.TagValueOutput
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.ValueInput
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.ShapelessRecipeBuilder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.GiveGiftToHero
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.loot.BlockLootSubProvider
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagFile
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.HangingSignEditScreen
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientRecipeContainer
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.fabricmc.fabric.impl.attachment.GlobalAttachmentsImpl
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.debug.DebugOptionsScreen$OptionList
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.advancements.AdvancementTabType
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.gui.GlyphRenderState
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.resources.ResourceManagerRegistryLoadTask
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.advancements.AdvancementTab
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.registries.RegistryPatchGenerator
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientLevel$EntityCallbacks
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BlockModelRenderState
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkMap$TrackedEntity
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.model.BlockStateModelWrapper
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.HashCache$ProviderCache
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.biome.Climate$Sampler
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.LevelChunkSection
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.pathfinder.PathfindingContext
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.ServerFunctionLibrary
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.entity.PersistentEntitySectionManager
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.model.geom.ModelLayers
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.data.BlockDataAccessor
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SmithingTrimRecipeBuilder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.TagValueInput
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientChunkCache
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SingleItemRecipeBuilder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.PlayerAdvancements
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.FluidStateModelSet
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.GameRuleCommand
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagLoader
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.data.EntityDataAccessor
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerHandshakePacketListenerImpl
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.advancements.Advancement$Builder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BlockModelLighter
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.DebugConfigCommand
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootPool$Builder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.pathfinder.WalkNodeEvaluator
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.TransmuteRecipeBuilder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.RenderRegionCache
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagAppender
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.ImposterProtoChunk
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.blockentity.BlockEntityRenderers
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.model.geom.ModelPart
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.ModelBlockRenderer
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.levelgen.NoiseChunk
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.ModelBakery
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.Commands
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.crafting.RecipeAccess
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.DataPackCommand
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.debug.DebugOptionsScreen$OptionEntry
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.packs.PackSelectionModel
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.BundlePacket
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.SavedDataStorage
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.HelpCommand
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.util.ParticleUtils
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.RegistryDataCollector
+[11:24:44] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[11:24:44] [Worker-Main-2/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.crafting.RecipeManager
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.levelgen.RandomState
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.BlockOutlineRenderState
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagEntry
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.SignEditScreen
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$RuleList$1
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.ReloadableServerResources
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.model.geom.LayerDefinitions
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagsProvider
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.FluidRenderer
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.levelgen.WorldDimensions
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerEntity
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.SectionCompiler
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagBuilder
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.MapRenderState$MapDecorationRenderState
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.data.models.ModelProvider$ItemInfoCollector
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.util.debug.ServerDebugSubscribers
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.Main
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.storage.SerializableChunkData
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.RecipeOutput
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.cuboid.CuboidModel
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.feature.NameTagFeatureRenderer$Submit
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientDebugSubscriber
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.ServerWatchdog
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.gui.PanoramaRenderState
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.data.models.ModelProvider$BlockStateGeneratorCollector
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BuiltInBlockModels
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.SimpleModelWrapper
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.MovingBlockRenderState
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.CreateWorldScreen
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.WeightedVariants
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.advancements.AdvancementWidget
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.execution.tasks.BuildContexts
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.HashCache
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.WorkAtComposter
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientExplosionTracker
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.PlayerChunkSender
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.resources.RegistryLoadTask$PendingRegistration
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.EnchantCommand
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerGamePacketListenerImpl
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.DedicatedServerProperties
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerPlayerGameMode
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.WorldLoader
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BlockStateModelSet
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.brigadier.context.ContextChain
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.render.GuiRenderer$Draw
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.status.ChunkStatusTasks
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.codec.IdDispatchCodec
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.BlockStateModelPart
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.DataProvider
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ClientboundCustomQueryPacket
+[11:24:44] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.loot.EntityLootSubProvider
+[11:24:44] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Mixin audit OK
+[11:24:44] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[11:24:47] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:275)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:150)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:120)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:109)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1235)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:959)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[11:24:47] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[11:24:59] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click sp at gui 213,112 -> window 639,336 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:00] [Thread-1/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:639 y:336 screen:0 window:2097160
+[11:25:00] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test screen click 213.16640625,112.0 raw=0 -> 0
+[11:25:02] [Render thread/INFO] (Minecraft) Loaded 1585 recipes
+[11:25:02] [Render thread/INFO] (Minecraft) Loaded 1688 advancements
+[11:25:02] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[11:25:02] [Render thread/ERROR] (Minecraft) @ Render
+[11:25:02] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[11:25:02] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click result: net.minecraft.client.gui.screens.worldselection.CreateWorldScreen
+[11:25:04] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click opt at gui 184,199 -> window 552,597 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:05] [Thread-2/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:552 y:597 screen:0 window:2097160
+[11:25:05] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test screen click 184.14375,199.0 raw=0 -> 0
+[11:25:06] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click result: net.minecraft.client.gui.screens.options.OptionsScreen
+[11:25:08] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test: title
+[11:25:08] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.25.08.png
+[11:25:16] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test: menu
+[11:25:16] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.25.16.png
+[11:25:20] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click account at gui 361,24 -> window 1082,72 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:21] [Thread-3/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:1082 y:72 screen:0 window:2097160
+[11:25:21] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test screen click 360.9484375,24.0 raw=0 -> 0
+[11:25:24] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: accounts screen opens
+[11:25:24] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: accounts
+[11:25:24] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.25.24.png
+[11:25:24] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click account row at gui 213,119 -> window 639,357 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:26] [Thread-4/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:639 y:357 screen:0 window:2097160
+[11:25:26] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test screen click 213.16640625,119.0 raw=0 -> 0
+[11:25:26] [ForkJoinPool.commonPool-worker-1/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[11:25:26] [ForkJoinPool.commonPool-worker-1/INFO] (Minecraft) [STDERR]: [Cwo] Could not load account settings: com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+[11:25:26] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Switched account to MHF_Steve
+[11:25:26] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: not-a-real-token
+[11:25:32] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: switched account
+[11:25:32] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: accounts-switched
+[11:25:32] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.25.32.png
+[11:25:32] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click add account at gui 213,183 -> window 639,549 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:33] [Thread-5/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:639 y:549 screen:0 window:2097160
+[11:25:33] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test screen click 213.16640625,183.0 raw=0 -> 0
+[11:25:35] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: accounts-adding
+[11:25:35] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.25.35.png
+[11:25:37] [ForkJoinPool.commonPool-worker-1/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[11:25:37] [ForkJoinPool.commonPool-worker-1/INFO] (Minecraft) [STDERR]: [Cwo] Could not load account settings: com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+[11:25:37] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Switched account to MHF_Creeper
+[11:25:38] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: not-a-real-token
+[11:25:42] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: added account
+[11:25:42] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: accounts-added
+[11:25:42] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.25.42.png
+[11:25:44] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: reconnect
+[11:25:44] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.25.44.png
+[11:25:44] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click Reconnect at gui 213,173 -> window 639,519 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:45] [Thread-6/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:639 y:519 screen:0 window:2097160
+[11:25:45] [Render thread/INFO] (Minecraft) Connecting to localhost, 25565
+[11:25:45] [Download-3/ERROR] (Minecraft) Failed to retrieve profile key pair
+
+MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/certificates, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.post(MinecraftClient.java:89)
+	at knot//com.mojang.authlib.yggdrasil.YggdrasilUserApiService.getKeyPair(YggdrasilUserApiService.java:62)
+	at knot//net.minecraft.client.multiplayer.AccountProfileKeyPairManager.fetchProfileKeyPair(AccountProfileKeyPairManager.java:128)
+	at knot//net.minecraft.client.multiplayer.AccountProfileKeyPairManager.lambda$readOrFetchProfileKeyPair$0(AccountProfileKeyPairManager.java:77)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:25:46] [Server Connector #1/ERROR] (Minecraft) Couldn't connect to server
+
+io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: localhost/127.0.0.1:25565
+	Suppressed: java.util.concurrent.CompletionException: Rethrowing promise failure cause
+		at knot//io.netty.util.concurrent.DefaultPromise.rethrowIfFailed(DefaultPromise.java:686)
+		at knot//io.netty.util.concurrent.DefaultPromise.syncUninterruptibly(DefaultPromise.java:427)
+		at knot//io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:125)
+		at knot//io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:30)
+		at knot//net.minecraft.client.gui.screens.ConnectScreen$1.run(ConnectScreen.java:115)
+Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+	at knot//io.netty.channel.unix.Errors.newConnectException0(Errors.java:166)
+	at knot//io.netty.channel.unix.Errors.handleConnectErrno(Errors.java:131)
+	at knot//io.netty.channel.unix.Socket.finishConnect(Socket.java:361)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.doFinishConnect(AbstractEpollChannel.java:772)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.finishConnect(AbstractEpollChannel.java:749)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.epollOutReady(AbstractEpollChannel.java:616)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:477)
+	at knot//io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349)
+	at knot//io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:546)
+	at knot//io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:25:47] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: reconnect button
+[11:25:49] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click sp at gui 213,112 -> window 639,336 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:50] [Thread-7/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:639 y:336 screen:0 window:2097160
+[11:25:50] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test screen click 213.16640625,112.0 raw=0 -> 0
+[11:25:51] [Render thread/INFO] (Minecraft) Loaded 1585 recipes
+[11:25:51] [Render thread/INFO] (Minecraft) Loaded 1688 advancements
+[11:25:54] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click Create New World at gui 134,224 -> window 402,672 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:25:55] [Thread-8/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:402 y:672 screen:0 window:2097160
+[11:25:56] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 66 new biomes in 1.597 ms
+[11:25:56] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.2
+[11:25:56] [Server thread/INFO] (Minecraft) Generating keypair
+[11:25:56] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[11:26:03] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[11:26:03] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[11:26:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[11:26:03] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[11:26:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:26:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:26:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:26:03] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:26:05] [Server thread/INFO] (Minecraft) Loading 46 chunks for player spawn...
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:05] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[11:26:06] [Server thread/INFO] (Minecraft) Preparing spawn area: 25%
+[11:26:06] [Server thread/INFO] (Minecraft) Preparing spawn area: 27%
+[11:26:06] [Server thread/INFO] (Minecraft) Preparing spawn area: 27%
+[11:26:07] [Server thread/INFO] (Minecraft) Preparing spawn area: 27%
+[11:26:07] [Server thread/INFO] (Minecraft) Preparing spawn area: 56%
+[11:26:08] [Server thread/INFO] (Minecraft) Preparing spawn area: 56%
+[11:26:08] [Server thread/INFO] (Minecraft) Preparing spawn area: 74%
+[11:26:09] [Server thread/INFO] (Minecraft) Time elapsed: 12069 ms
+[11:26:09] [Server thread/INFO] (Minecraft) MHF_Creeper[local:E:a42e73b7] logged in with entity id 21 at (40.5, 71.0, -20.5)
+[11:26:09] [Server thread/INFO] (Minecraft) MHF_Creeper joined the game
+[11:26:09] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[11:26:09] [Server thread/INFO] (Minecraft) Changing view distance to 16, from 10
+[11:26:09] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[11:26:09] [Download-2/ERROR] (Minecraft) Failed to retrieve profile key pair
+
+MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/certificates, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.post(MinecraftClient.java:89)
+	at knot//com.mojang.authlib.yggdrasil.YggdrasilUserApiService.getKeyPair(YggdrasilUserApiService.java:62)
+	at knot//net.minecraft.client.multiplayer.AccountProfileKeyPairManager.fetchProfileKeyPair(AccountProfileKeyPairManager.java:128)
+	at knot//net.minecraft.client.multiplayer.AccountProfileKeyPairManager.lambda$readOrFetchProfileKeyPair$0(AccountProfileKeyPairManager.java:77)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[11:26:10] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[11:26:11] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[11:26:12] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[11:26:13] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[11:26:16] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[11:26:16] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[11:26:17] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[11:26:17] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: hud-pvp
+[11:26:18] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.18.png
+[11:26:19] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[11:26:19] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: hud-survival
+[11:26:20] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.20.png
+[11:26:21] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: hud-editor
+[11:26:22] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.22.png
+[11:26:24] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: menu-open
+[11:26:25] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.24.png
+[11:26:25] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: menu-presets
+[11:26:26] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.26.png
+[11:26:27] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[11:26:28] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Zoom key: vanilla=true ours=true
+[11:26:28] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: zoom key
+[11:26:28] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: zoom
+[11:26:28] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.28.png
+[11:26:29] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: zoom released
+[11:26:29] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: zoom-off
+[11:26:30] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.29.png
+[11:26:32] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Freelook: body 0.0 look 450.0 camera 450.0
+[11:26:32] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: freelook turns
+[11:26:32] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: freelook keeps body
+[11:26:32] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: freelook
+[11:26:33] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.32.png
+[11:26:34] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: freelook ends
+[11:26:35] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: safe mode off
+[11:26:35] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: safe mode keeps choice
+[11:26:35] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: safe-toast
+[11:26:36] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.35.png
+[11:26:37] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: safe-menu
+[11:26:38] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.37.png
+[11:26:38] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: safe mode back on
+[11:26:38] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click slot 11 at gui 177,129 -> window 531,387 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:26:39] [Thread-13/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:531 y:387 screen:0 window:2097160
+[11:26:40] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: shulker contents
+[11:26:40] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: shulker
+[11:26:40] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test click slot 12 at gui 195,129 -> window 585,387 (fb 1280x720, screen 1280x720, gui 427x240)
+[11:26:40] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[11:26:41] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.40.png
+[11:26:41] [Thread-14/INFO] (Minecraft) [STDOUT]: [Cwo] Test click windows=2097160 pointer=x:585 y:387 screen:0 window:2097160
+[11:26:42] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: food
+[11:26:42] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.42.png
+[11:26:44] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: nametag-off
+[11:26:45] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.44.png
+[11:26:45] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: nametag-on
+[11:26:45] [Server thread/INFO] (Minecraft) Summoned new Cow
+[11:26:45] [Server thread/INFO] (Minecraft) Summoned new "Bessie"
+[11:26:45] [Server thread/INFO] (Minecraft) Summoned new Cow
+[11:26:45] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.45.png
+[11:26:47] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: health indicator
+[11:26:47] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: health
+[11:26:48] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.48.png
+[11:26:48] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: explosion-on
+[11:26:49] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.49.png
+[11:26:49] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: explosions shown when off
+[11:26:55] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: explosion-hidden
+[11:26:56] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.26.55.png
+[11:26:56] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Explosion: hidden 426 passed 0
+[11:26:56] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: explosions hidden
+[11:26:57] [Render thread/INFO] (Minecraft) [System] [CHAT] You died at 40, 71, -21 (overworld)
+[11:27:01] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Check OK: death point
+[11:27:01] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] World test: death
+[11:27:02] [Render thread/INFO] (Minecraft) [System] [CHAT] Saved screenshot as 2026-12-24_11.27.01.png
+[11:27:02] [Render thread/INFO] (Minecraft) [STDOUT]: [Cwo] Test run finished
