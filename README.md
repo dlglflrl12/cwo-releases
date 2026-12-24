@@ -92,7 +92,7 @@ npm run dist:linux   # Linux (.AppImage)
 
 ---
 
-## 모드 기능 (45개 모듈 + 클라이언트 설정)
+## 모드 기능 (55개 모듈 + 클라이언트 설정)
 
 **오른쪽 Shift** 로 모듈 메뉴를 엽니다. 카테고리마다 컬럼이 떠 있어요.
 - 모듈 이름 **왼쪽 클릭**: 켜기/끄기 · **오른쪽 클릭**(또는 오른쪽 화살표): 세부 설정 펼치기
@@ -114,18 +114,18 @@ npm run dist:linux   # Linux (.AppImage)
 게임 안 글자는 전부 영어입니다.
 
 **HUD** (드래그로 위치, 스크롤로 크기 조절)
-FPS · CPS · Coordinates · Keystrokes · Armor Status · Potion Effects · Compass · Ping · Server Address · Clock · Memory · Speed · Reach Display · Combo Counter · Day Counter · Saturation · Item Counter · Waypoints · Stopwatch (숫자패드 + 시작/멈춤, − 초기화) · Pack Display
+FPS · CPS · Coordinates · Keystrokes · Armor Status · Potion Effects · Compass · Ping · Server Address · Clock · Memory · Speed · Reach Display · Combo Counter · Day Counter · Saturation · Item Counter · Waypoints · Stopwatch (숫자패드 + 시작/멈춤, − 초기화) · Pack Display · Block Info · Inventory · Session Time · Light Level (밝기, 몹이 나올 수 있는지)
 
 모든 HUD 공통 Style 설정: Background, Background Color, Background Opacity, Rounded Corners, Border, Border Color, Text Color, Label Color, Text Shadow, Scale (글자 HUD는 Brackets, Alignment, Two-tone Text 추가)
 
 **Visual**
-Zoom (Hold/Toggle, 부드러운 전환, 스크롤 배율) · Freelook (감도, 앞/뒤 시점) · Fullbright (밝기) · Crosshair (모양 5종, 대상 조준 시 색 변경) · Weather · Main Menu · Screen Overlays (낮은 불, 호박·비네트·가루눈·포탈·물속 효과 숨기기) · Fog (거리, 네더·물·용암·가루눈 안개 없애기) · Block Outline (색) · Time Changer · Chunk Borders · Own Nametag · Retro Items (떨어진 아이템이 항상 나를 바라보는 2D 아이템, 크기, 블록도 납작하게)
+Zoom (Hold/Toggle, 부드러운 전환, 스크롤 배율) · Freelook (감도, 앞/뒤 시점) · Fullbright (밝기) · Crosshair (모양 5종, 대상 조준 시 색 변경) · Weather · Main Menu · Screen Overlays (낮은 불, 호박·비네트·가루눈·포탈·물속 효과 숨기기) · Fog (거리, 네더·물·용암·가루눈 안개 없애기) · Block Outline (색) · Time Changer · Chunk Borders · Own Nametag · Clear Nametags (벽 뒤 이름표를 선명하게) · Retro Items (떨어진 아이템이 항상 나를 바라보는 2D 아이템, 크기, 블록도 납작하게)
 
 **PvP**
 Hand View (손 아이템 위치·회전·크기, 오프핸드 따로, 오프핸드 숨기기, 장착 애니메이션 끄기) · Swing Speed (휘두르기 속도, 성급함/피로 무시) · Hurt Cam (맞을 때 흔들림 세기) · Hit Color (맞을 때 번쩍이는 색) · Particles (블록 부서짐/캐는 파티클 숨기기, 타격 파티클 배수, 항상 크리/날카로움) · Hitboxes (색)
 
 **Utility**
-Toggle Sprint · Auto GG · Chat (시간 표시, 기록 최대 1000줄, 서버 옮겨도 유지) · Tab List (핑 숫자) · Boss Bar (숨기기·크기) · Scoreboard (숨기기·크기·위치)
+Shulker Preview (셜커 상자 안 미리보기) · Item Info (내구도, 음식 수치) · Death Point (죽은 자리 기억) · Reconnect Button · Durability Alert · Toggle Sprint · Auto GG · Chat (시간 표시, 기록 최대 1000줄, 서버 옮겨도 유지) · Tab List (핑 숫자) · Boss Bar (숨기기·크기) · Scoreboard (숨기기·크기·위치)
 
 좁은 화면(예: 1080p에서 GUI 배율 4)에서는 메뉴가 살짝 줄어들어 5개 컬럼이 한 줄에 들어가요.
 
