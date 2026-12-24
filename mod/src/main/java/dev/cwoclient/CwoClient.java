@@ -315,15 +315,38 @@ public class CwoClient implements ClientModInitializer {
         if (t == 530) testShot("nametag-off");
         if (t == 531) modules.get(dev.cwoclient.module.impl.ClearNametags.class).setEnabled(true);
         if (t == 545) testShot("nametag-on");
-        if (t == 550) {
+        // 같은 자리에서 폭발을 두 번: 그대로 / 숨김
+        if (t == 550) testExplode();
+        if (t == 555) {
+            testCheck("explosions shown when off", dev.cwoclient.module.impl.HideExplosions.hidden == 0);
+            testShot("explosion-on");
+        }
+        if (t == 590) {
+            modules.get(dev.cwoclient.module.impl.HideExplosions.class).setEnabled(true);
+            testExplode();
+        }
+        if (t == 595) {
+            testCheck("explosions hidden", dev.cwoclient.module.impl.HideExplosions.hidden > 0 && !dev.cwoclient.module.impl.HideExplosions.exploding);
+            testShot("explosion-hidden");
+        }
+        if (t == 610) {
             modules.get(dev.cwoclient.module.hud.LightLevelHud.class).setEnabled(true);
             Mc.mc().getSingleplayerServer().execute(() -> Mc.mc().getSingleplayerServer().getPlayerList().getPlayers().get(0).setHealth(0f));
         }
-        if (t == 580) {
+        if (t == 640) {
             testCheck("death point", WaypointManager.inWorld().stream().anyMatch(w -> w.name.equals("Last Death")));
             testShot("death");
         }
-        if (t == 585) testDone();
+        if (t == 645) testDone();
+    }
+
+    private static void testExplode() {
+        var server = Mc.mc().getSingleplayerServer();
+        server.execute(() -> {
+            var at = server.getPlayerList().getPlayers().get(0).blockPosition();
+            for (int x = 2; x <= 4; x++) server.overworld().setBlockAndUpdate(at.offset(x, 0, 8), net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
+            server.overworld().explode(null, at.getX() + 3.5, at.getY() + 1.5, at.getZ() + 8.5, 3f, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+        });
     }
 
     /** 자동 테스트용: 끊김 화면의 다시 접속 버튼 */

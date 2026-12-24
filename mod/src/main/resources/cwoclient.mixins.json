@@ -34,6 +34,7 @@
     "InGameHudMixin",
     "InGameOverlayRendererMixin",
     "ItemEntityRendererMixin",
+    "ExplosionMixin",
     "ItemTooltipMixin",
     "LivingEntityMixin",
     "LivingEntityRendererMixin",

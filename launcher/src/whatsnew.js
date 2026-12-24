@@ -1,8 +1,9 @@
 // "What's new" 창에 나오는 내용. 새로 배포할 때 맨 위에 추가하고 id를 바꾸면 업데이트 뒤 한 번 자동으로 열립니다.
 const WHATS_NEW = {
-  id: '2026-12-24d',
-  title: 'A new look for Cwo',
+  id: '2026-12-24e',
+  title: 'New in Cwo Client',
   items: [
+    ['Hide Explosions', 'Turn it on in the Visual column and TNT, creepers and crystals no longer fill your screen with white clouds.'],
     ['Shulker Preview', 'Point at a shulker box to see everything inside it, slot by slot.'],
     ['Clear Nametags', 'Names behind walls are faded in Minecraft. Turn this on in the Visual column to make them easy to read.'],
     ['Handy extras', 'Item Info shows durability and food values, Light Level warns you about mob spawns, Death Point remembers where you died, and a Reconnect button gets you back on a server.'],

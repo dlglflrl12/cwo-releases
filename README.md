@@ -92,7 +92,7 @@ npm run dist:linux   # Linux (.AppImage)
 
 ---
 
-## 모드 기능 (55개 모듈 + 클라이언트 설정)
+## 모드 기능 (56개 모듈 + 클라이언트 설정)
 
 **오른쪽 Shift** 로 모듈 메뉴를 엽니다. 카테고리마다 컬럼이 떠 있어요.
 - 모듈 이름 **왼쪽 클릭**: 켜기/끄기 · **오른쪽 클릭**(또는 오른쪽 화살표): 세부 설정 펼치기
@@ -119,7 +119,7 @@ FPS · CPS · Coordinates · Keystrokes · Armor Status · Potion Effects · Com
 모든 HUD 공통 Style 설정: Background, Background Color, Background Opacity, Rounded Corners, Border, Border Color, Text Color, Label Color, Text Shadow, Scale (글자 HUD는 Brackets, Alignment, Two-tone Text 추가)
 
 **Visual**
-Zoom (Hold/Toggle, 부드러운 전환, 스크롤 배율) · Freelook (감도, 앞/뒤 시점) · Fullbright (밝기) · Crosshair (모양 5종, 대상 조준 시 색 변경) · Weather · Main Menu · Screen Overlays (낮은 불, 호박·비네트·가루눈·포탈·물속 효과 숨기기) · Fog (거리, 네더·물·용암·가루눈 안개 없애기) · Block Outline (색) · Time Changer · Chunk Borders · Own Nametag · Clear Nametags (벽 뒤 이름표를 선명하게) · Retro Items (떨어진 아이템이 항상 나를 바라보는 2D 아이템, 크기, 블록도 납작하게)
+Zoom (Hold/Toggle, 부드러운 전환, 스크롤 배율) · Freelook (감도, 앞/뒤 시점) · Fullbright (밝기) · Crosshair (모양 5종, 대상 조준 시 색 변경) · Weather · Main Menu · Screen Overlays (낮은 불, 호박·비네트·가루눈·포탈·물속 효과 숨기기) · Fog (거리, 네더·물·용암·가루눈 안개 없애기) · Block Outline (색) · Time Changer · Chunk Borders · Own Nametag · Clear Nametags (벽 뒤 이름표를 선명하게) · Hide Explosions (폭발 이펙트 숨기기) · Retro Items (떨어진 아이템이 항상 나를 바라보는 2D 아이템, 크기, 블록도 납작하게)
 
 **PvP**
 Hand View (손 아이템 위치·회전·크기, 오프핸드 따로, 오프핸드 숨기기, 장착 애니메이션 끄기) · Swing Speed (휘두르기 속도, 성급함/피로 무시) · Hurt Cam (맞을 때 흔들림 세기) · Hit Color (맞을 때 번쩍이는 색) · Particles (블록 부서짐/캐는 파티클 숨기기, 타격 파티클 배수, 항상 크리/날카로움) · Hitboxes (색)

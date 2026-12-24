@@ -57,6 +57,7 @@ public class ModuleManager {
         register(new OwnNametag());
         register(new RetroItems());
         register(new ClearNametags());
+        register(new HideExplosions());
         // PvP
         register(new HandView());
         register(new SwingAnimation());
@@ -100,7 +101,8 @@ public class ModuleManager {
             Map.entry("scoreboard", "scoreboard"),
             Map.entry("blockinfo", "scan"), Map.entry("inventory", "chest"), Map.entry("session", "hourglass"),
             Map.entry("durability", "alert"), Map.entry("shulkertooltip", "shulker"), Map.entry("iteminfo", "info"),
-            Map.entry("deathpoint", "grave"), Map.entry("reconnect", "reconnect"), Map.entry("nametags", "nametag"), Map.entry("light", "bulb"));
+            Map.entry("deathpoint", "grave"), Map.entry("reconnect", "reconnect"), Map.entry("nametags", "nametag"), Map.entry("light", "bulb"),
+            Map.entry("explosions", "blast"));
 
     private void register(Module m) {
         if (!m.available()) return;
