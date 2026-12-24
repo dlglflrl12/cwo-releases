@@ -3,6 +3,7 @@ const WHATS_NEW = {
   id: '2026-12-24e',
   title: 'New in Cwo Client',
   items: [
+    ['Freelook fixed', 'On 1.21.2 and newer the camera did not turn while holding Left Alt. You can look all the way around again.'],
     ['Zoom key fixed', 'On 1.21.8 and older, C did nothing because Minecraft uses the same key to save hotbars. Zoom now works no matter what else is on the key.'],
     ['Health Indicator', 'See health above players and mobs, as a number, hearts or a percentage. Turn it on in the PvP column.'],
     ['Hide Explosions', 'Turn it on in the Visual column and TNT, creepers and crystals no longer fill your screen with white clouds.'],

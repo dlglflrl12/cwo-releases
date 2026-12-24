@@ -6,7 +6,6 @@ import dev.cwoclient.setting.BoolSetting;
 import dev.cwoclient.setting.ModeSetting;
 import dev.cwoclient.setting.NumberSetting;
 import net.minecraft.client.CameraType;
-import net.minecraft.util.Mth;
 
 /**
  * 왼쪽 Alt를 누르는 동안 몸은 그대로 두고 카메라만 돌려 주변을 봅니다.
@@ -18,6 +17,9 @@ public class Freelook extends Module {
     private final NumberSetting sensitivity = add(new NumberSetting("sensitivity", "Sensitivity", 1.0, 0.3, 2.0, 0.1).unit("x"));
     private final BoolSetting invertPitch = add(new BoolSetting("invertPitch", "Invert Vertical", false));
     private final BoolSetting snapBack = add(new BoolSetting("snapBack", "Return to Body Direction", true));
+
+    /** 카메라가 실제로 보고 있는 방향 (자동 검사용) */
+    public static float cameraYaw;
 
     private boolean active;
     private boolean hasAngle;

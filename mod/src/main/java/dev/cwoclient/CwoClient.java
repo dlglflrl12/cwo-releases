@@ -287,6 +287,21 @@ public class CwoClient implements ClientModInitializer {
             testCheck("zoom released", modules.get(Zoom.class).current() < 1.05);
             testShot("zoom-off");
         }
+        // 프리룩: 진짜 Alt 키를 누르고 한 바퀴 넘게(450도) 돌리면 카메라만 따라오고 몸은 그대로인지
+        if (t > 330 && t < 380) {
+            Freelook fl = modules.get(Freelook.class);
+            if (t == 331) { fl.setEnabled(true); testYaw = p.getYRot(); testKey("keydown", "Alt_L"); }
+            if (t >= 346 && t < 356) p.turn(300, 0); // 45도씩 열 번
+            if (t == 360) {
+                testCheck("freelook turns", fl.isActive() && fl.getYaw() - testYaw > 440 && testAngle(Freelook.cameraYaw, fl.getYaw()) < 1);
+                testCheck("freelook keeps body", testAngle(p.getYRot(), testYaw) < 1);
+                testShot("freelook");
+            }
+            if (t == 362) testKey("keyup", "Alt_L");
+            if (t == 379) testCheck("freelook ends", !fl.isActive() && testAngle(Freelook.cameraYaw, p.getYRot()) < 1);
+            return;
+        }
+        if (t >= 380) t -= 49;
         // 하이픽셀에 접속한 것처럼 해 보고, 꺼졌다가 돌아오는지
         if (t == 335) {
             modules.get(Freelook.class).setEnabled(true);
@@ -343,7 +358,15 @@ public class CwoClient implements ClientModInitializer {
             testCheck("health indicator", shown.contains("4❤") && shown.contains("7❤") && !shown.contains("2❤"));
             testShot("health");
         }
-        if (t == 597) modules.get(dev.cwoclient.module.pvp.HealthIndicator.class).setEnabled(false);
+        if (t == 597) {
+            modules.get(dev.cwoclient.module.pvp.HealthIndicator.class).setEnabled(false);
+            var server = Mc.mc().getSingleplayerServer(); // 소가 폭발에 죽으면서 내는 연기가 섞이지 않게 먼저 치움
+            server.execute(() -> {
+                var cows = new java.util.ArrayList<net.minecraft.world.entity.Entity>();
+                for (var e : server.overworld().getAllEntities()) if (e.getType().toString().contains("cow")) cows.add(e);
+                cows.forEach(net.minecraft.world.entity.Entity::discard);
+            });
+        }
         if (t >= 546 && t < 600) return;
         if (t >= 600) t -= 50;
         // 같은 자리에서 폭발을 두 번: 그대로 / 숨김
@@ -363,11 +386,11 @@ public class CwoClient implements ClientModInitializer {
             modules.get(dev.cwoclient.module.hud.LightLevelHud.class).setEnabled(true);
             Mc.mc().getSingleplayerServer().execute(() -> Mc.mc().getSingleplayerServer().getPlayerList().getPlayers().get(0).setHealth(0f));
         }
-        if (t == 675) {
+        if (t == 725) { // (느린 컴퓨터에서도 죽을 시간을 넉넉히)
             testCheck("death point", WaypointManager.inWorld().stream().anyMatch(w -> w.name.equals("Last Death")));
             testShot("death");
         }
-        if (t == 680) testDone();
+        if (t == 730) testDone();
     }
 
     private static void testExplode() {
@@ -419,6 +442,14 @@ public class CwoClient implements ClientModInitializer {
         var w = Mc.mc().getWindow();
         int x = (w.getGuiScaledWidth() - 176) / 2 + 8 + (i % 9) * 18 + 8, y = (w.getGuiScaledHeight() - 166) / 2 + 84 + (i / 9 - 1) * 18 + 8;
         testMouse("slot " + i, x, y, false);
+    }
+
+    private static float testYaw;
+
+    /** 두 방향의 차이 (0~180) */
+    private static float testAngle(float a, float b) {
+        float d = Math.abs(a - b) % 360;
+        return Math.min(d, 360 - d);
     }
 
     private static void testKey(String action, String key) {
