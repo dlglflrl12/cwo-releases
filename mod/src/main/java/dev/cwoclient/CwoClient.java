@@ -288,20 +288,21 @@ public class CwoClient implements ClientModInitializer {
             testShot("zoom-off");
         }
         // 프리룩: 진짜 Alt 키를 누르고 한 바퀴 넘게(450도) 돌리면 카메라만 따라오고 몸은 그대로인지
-        if (t > 330 && t < 380) {
+        if (t > 330 && t < 420) {
             Freelook fl = modules.get(Freelook.class);
             if (t == 331) { fl.setEnabled(true); testYaw = p.getYRot(); testKey("keydown", "Alt_L"); }
             if (t >= 346 && t < 356) p.turn(300, 0); // 45도씩 열 번
-            if (t == 360) {
+            if (t == 380) { // 화면이 느려도 새로 그려질 시간을 두고
+                System.out.println("[Cwo] Freelook: body " + testYaw + " look " + fl.getYaw() + " camera " + Freelook.cameraYaw);
                 testCheck("freelook turns", fl.isActive() && fl.getYaw() - testYaw > 440 && testAngle(Freelook.cameraYaw, fl.getYaw()) < 1);
                 testCheck("freelook keeps body", testAngle(p.getYRot(), testYaw) < 1);
                 testShot("freelook");
             }
-            if (t == 362) testKey("keyup", "Alt_L");
-            if (t == 379) testCheck("freelook ends", !fl.isActive() && testAngle(Freelook.cameraYaw, p.getYRot()) < 1);
+            if (t == 382) testKey("keyup", "Alt_L");
+            if (t == 419) testCheck("freelook ends", !fl.isActive() && testAngle(Freelook.cameraYaw, p.getYRot()) < 1);
             return;
         }
-        if (t >= 380) t -= 49;
+        if (t >= 420) t -= 89;
         // 하이픽셀에 접속한 것처럼 해 보고, 꺼졌다가 돌아오는지
         if (t == 335) {
             modules.get(Freelook.class).setEnabled(true);
