@@ -65,6 +65,7 @@ public final class Accounts {
             key = o.get("key").getAsString();
             http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).proxy(HttpClient.Builder.NO_PROXY)
                     .connectTimeout(Duration.ofSeconds(5)).build();
+            System.out.println("[Cwo] Connected to the launcher (accounts)");
         } catch (Exception e) {
             System.err.println("[Cwo] Launcher link is not available: " + e);
         }
