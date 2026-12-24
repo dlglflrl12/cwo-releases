@@ -3,6 +3,7 @@ package dev.cwoclient.mixin;
 import dev.cwoclient.CwoClient;
 import dev.cwoclient.module.impl.Zoom;
 import dev.cwoclient.util.CpsTracker;
+import dev.cwoclient.util.Hotkey;
 import dev.cwoclient.util.Mc;
 import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +22,7 @@ public class MouseMixin {
     @Inject(method = "onPress", at = @At("HEAD"))
     private void cwoclient$onMouseButton(long window, int button, int action, int mods, CallbackInfo ci) {
     //#endif
+        Hotkey.mouse(button, action != 0);
         if (action == 1 && Mc.screen() == null) {
             CpsTracker.click(Mc.mouseButton(button));
         }

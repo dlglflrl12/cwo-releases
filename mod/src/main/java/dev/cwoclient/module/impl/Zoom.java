@@ -33,9 +33,6 @@ public class Zoom extends Module {
     private double pos, vel;
     private long last;
 
-    /** 자동 테스트용: 키를 누르고 있는 것처럼 */
-    public boolean testHold;
-
     public Zoom() {
         super("zoom", "Zoom", "Hold C to zoom in, scroll to adjust", Category.VISUAL, true);
     }
@@ -47,7 +44,7 @@ public class Zoom extends Module {
         } else if (mode.is("Toggle")) {
             if (pressedOnce) wanted = !wanted;
         } else {
-            wanted = keyDown || testHold;
+            wanted = keyDown;
         }
         if (wanted && !active) {
             active = true;

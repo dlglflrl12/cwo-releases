@@ -32,6 +32,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 //#endif
 import dev.cwoclient.gui.Draw;
+import dev.cwoclient.util.Hotkey;
 import dev.cwoclient.util.Mc;
 import dev.cwoclient.util.SafeServers;
 import net.minecraft.client.gui.GuiGraphics;
@@ -58,6 +59,7 @@ public class CwoClient implements ClientModInitializer {
     private static ModuleManager modules;
 
     private static KeyMapping menuKey, zoomKey, freelookKey, waypointKey;
+    private static Hotkey menuHot, zoomHot, freelookHot, waypointHot;
     private static int testTicks;
 
     public static ModuleManager modules() { return modules; }
@@ -85,6 +87,10 @@ public class CwoClient implements ClientModInitializer {
         zoomKey = KeyBindingHelper.registerKeyBinding(Mc.keyMapping("key.cwoclient.zoom", InputConstants.KEY_C));
         freelookKey = KeyBindingHelper.registerKeyBinding(Mc.keyMapping("key.cwoclient.freelook", InputConstants.KEY_LALT));
         waypointKey = KeyBindingHelper.registerKeyBinding(Mc.keyMapping("key.cwoclient.waypoint", InputConstants.KEY_B));
+        menuHot = new Hotkey(menuKey);
+        zoomHot = new Hotkey(zoomKey);
+        freelookHot = new Hotkey(freelookKey);
+        waypointHot = new Hotkey(waypointKey);
 
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
 
@@ -269,10 +275,18 @@ public class CwoClient implements ClientModInitializer {
         if (t == 230) testShot("menu-open");
         if (t == 235 && Mc.screen() instanceof ClickGuiScreen g) g.testOpen("presets");
         if (t == 260) testShot("menu-presets");
-        if (t == 265) { Mc.setScreen(null); modules.get(Zoom.class).testHold = true; }
-        if (t == 300) testShot("zoom");
-        if (t == 301) modules.get(Zoom.class).testHold = false;
-        if (t == 330) testShot("zoom-off");
+        if (t == 262) Mc.setScreen(null);
+        if (t == 265) testKey("keydown", "c"); // 진짜 키보드 입력
+        if (t == 300) {
+            System.out.println("[Cwo] Zoom key: vanilla=" + zoomHot.vanillaDown() + " ours=" + zoomHot.down());
+            testCheck("zoom key", modules.get(Zoom.class).current() > 3);
+            testShot("zoom");
+        }
+        if (t == 301) testKey("keyup", "c");
+        if (t == 330) {
+            testCheck("zoom released", modules.get(Zoom.class).current() < 1.05);
+            testShot("zoom-off");
+        }
         // 하이픽셀에 접속한 것처럼 해 보고, 꺼졌다가 돌아오는지
         if (t == 335) {
             modules.get(Freelook.class).setEnabled(true);
@@ -407,6 +421,19 @@ public class CwoClient implements ClientModInitializer {
         testMouse("slot " + i, x, y, false);
     }
 
+    private static void testKey(String action, String key) {
+        new Thread(() -> {
+            try {
+                String ids = new String(new ProcessBuilder("xdotool", "search", "--pid", "" + ProcessHandle.current().pid())
+                        .start().getInputStream().readAllBytes()).trim();
+                for (String id : ids.split("\\s+")) if (!id.isEmpty()) new ProcessBuilder("xdotool", "windowfocus", id).inheritIO().start().waitFor();
+                new ProcessBuilder("xdotool", action, key).inheritIO().start().waitFor();
+            } catch (Exception e) {
+                System.out.println("[Cwo] Test key failed: " + e);
+            }
+        }).start();
+    }
+
     private static void testCheck(String what, boolean ok) {
         System.out.println("[Cwo] Check " + (ok ? "OK" : "FAILED") + ": " + what);
     }
@@ -511,18 +538,12 @@ public class CwoClient implements ClientModInitializer {
     private void onTick(Minecraft mc) {
         SafeServers.tick();
         Reconnect.remember();
-        while (menuKey.consumeClick()) {
-            if (Mc.screen() == null) Mc.setScreen(new ClickGuiScreen(null));
-        }
+        for (Hotkey k : new Hotkey[]{menuHot, freelookHot, zoomHot, waypointHot}) k.tick();
+        modules.get(Freelook.class).update(freelookHot.down(), freelookHot.pressed());
+        modules.get(Zoom.class).update(zoomHot.down(), zoomHot.pressed());
+        if (menuHot.pressed() && Mc.screen() == null && mc.player != null) Mc.setScreen(new ClickGuiScreen(null));
 
-        boolean freelookPressed = false;
-        while (freelookKey.consumeClick()) freelookPressed = true;
-        modules.get(Freelook.class).update(freelookKey.isDown(), freelookPressed);
-        boolean zoomPressed = false;
-        while (zoomKey.consumeClick()) zoomPressed = true;
-        modules.get(Zoom.class).update(zoomKey.isDown(), zoomPressed);
-
-        while (waypointKey.consumeClick()) {
+        if (waypointHot.pressed()) {
             if (mc.player != null) {
                 int n = WaypointManager.inWorld().size() + 1;
                 String name = "WP" + n;
