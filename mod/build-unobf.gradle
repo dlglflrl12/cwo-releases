@@ -1,0 +1,12 @@
+// 마인크래프트 26.1 이상 (난독화 없는 버전) 빌드
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
+}
+
+apply from: 'common.gradle'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.mc}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.ext.fabricApi}"
+}

@@ -1,0 +1,12 @@
+# 버전별로 이름만 바뀐 마인크래프트 클래스/메서드. 전처리 뒤 .java 파일 글자를 바꿉니다.
+# 형식: <조건> | <바꿀 단어> | <새 단어>     (단어 단위로만 바꿈)
+MC >= 1.21.11 | ResourceLocation | Identifier
+MC >= 26.1 | GuiGraphics | GuiGraphicsExtractor
+MC >= 1.21.11 | .location() | .identifier()
+MC >= 26.1 | keybinding.v1.KeyBindingHelper | keymapping.v1.KeyMappingHelper
+MC >= 26.1 | KeyBindingHelper | KeyMappingHelper
+MC >= 26.1 | registerKeyBinding | registerKeyMapping
+MC >= 26.1 | ClientCommandManager | ClientCommands
+MC >= 26.1 | Screens.getButtons | Screens.getWidgets
+MC >= 26.3 | ItemInHandRenderer | FirstPersonHandsAndItemsRenderer
+MC >= 26.3 | .mulPose(Axis. | .rotate(Axis.

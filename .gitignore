@@ -1,0 +1,17 @@
+# 모드
+mod/.gradle/
+mod/build/
+mod/run/
+mod/out/
+mod/.idea/
+*.iml
+
+# 런처
+launcher/node_modules/
+launcher/dist/
+launcher/bundled-mods/*.jar
+
+.DS_Store
+
+__pycache__/
+*.pyc

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: https://mc-heads.net https://cdn.modrinth.com; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Cwo Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand"><img src="icon-small.png" alt="" /><span>Cwo Launcher</span></div>
+    <div class="win-btns">
+      <button id="btn-min" aria-label="Minimize"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+      <button id="btn-max" aria-label="Maximize"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg></button>
+      <button id="btn-close" class="close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Main">
+      <button class="nav active" data-page="home" data-icon="home">Home</button>
+      <button class="nav" data-page="profiles" data-icon="layers">Profiles</button>
+      <button class="nav" data-page="mods" data-icon="box">Mods</button>
+      <button class="nav" data-page="settings" data-icon="gear">Settings</button>
+      <div class="grow"></div>
+      <div class="update-card" id="update-card" hidden>
+        <b id="update-title"></b>
+        <div class="bar" id="update-barbox"><i id="update-bar"></i></div>
+        <button class="btn primary small" id="update-btn" hidden>Restart to update</button>
+      </div>
+      <button class="account" id="account-chip" aria-haspopup="menu"></button>
+    </nav>
+
+    <main>
+      <!-- 홈 -->
+      <section class="page home active" id="page-home">
+        <div class="hero" id="hero">
+          <div class="hero-img" id="hero-img"></div>
+          <div class="hero-shade"></div>
+          <button class="news-chip" id="news-chip" data-icon="sparkle">What's new</button>
+          <div class="hero-body">
+            <h1 id="hero-name"></h1>
+            <p id="hero-sub"></p>
+            <p class="hero-warn" id="hero-warn" hidden></p>
+
+            <div class="launch" id="launch-idle">
+              <div class="split">
+                <button class="play" id="play-btn"></button>
+                <button class="play more" id="switch-btn" aria-label="Switch profile" aria-haspopup="menu"></button>
+              </div>
+              <button class="btn glass" id="hero-mods" data-icon="box">Mods</button>
+              <button class="btn glass" id="hero-edit" data-icon="pencil">Edit</button>
+            </div>
+
+            <div class="launch-card" id="launch-busy" hidden>
+              <div class="lc-top"><b id="busy-text">Getting ready…</b><span id="busy-pct"></span></div>
+              <div class="bar"><i id="busy-bar"></i></div>
+              <button class="link" data-log>Show details</button>
+            </div>
+
+            <div class="launch-card" id="launch-live" hidden>
+              <span class="live-dot"></span>
+              <div class="lc-live"><b>Minecraft is running</b><span id="live-time"></span></div>
+              <button class="link" data-log>Log</button>
+              <button class="btn glass small" id="stop-btn">Force stop</button>
+            </div>
+
+            <div class="launch-card error" id="launch-error" hidden>
+              <div class="lc-top"><b id="error-title">Could not start the game</b></div>
+              <pre id="error-text"></pre>
+              <div class="lc-actions">
+                <button class="btn primary small" id="error-retry">Try again</button>
+                <button class="btn glass small" id="error-copy" data-icon="copy">Copy error</button>
+                <button class="link" data-log>Show log</button>
+                <button class="link" id="error-dismiss">Dismiss</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-row">
+          <section class="panel">
+            <header><h2>Your profiles</h2><button class="link" id="see-profiles">See all</button></header>
+            <div class="mini-grid" id="mini-grid"></div>
+          </section>
+          <section class="panel keys">
+            <header><h2>Keys in game</h2></header>
+            <dl>
+              <div><dt>Cwo mod menu</dt><dd><kbd>Right Shift</kbd></dd></div>
+              <div><dt>Zoom</dt><dd><kbd>C</kbd></dd></div>
+              <div><dt>Freelook</dt><dd><kbd>Left Alt</kbd></dd></div>
+              <div><dt>Save a waypoint</dt><dd><kbd>B</kbd></dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <!-- 프로필 -->
+      <section class="page" id="page-profiles">
+        <div class="page-head">
+          <div><h1>Profiles</h1><p>Each one keeps its own version, mods, settings and worlds.</p></div>
+          <div class="grow"></div>
+          <button class="btn primary" id="new-profile" data-icon="plus">New profile</button>
+        </div>
+        <div class="profile-grid" id="profile-grid"></div>
+      </section>
+
+      <!-- 모드 -->
+      <section class="page" id="page-mods">
+        <div class="page-head">
+          <div><h1>Mods</h1></div>
+          <button class="picker" id="mods-picker" aria-haspopup="menu"></button>
+          <div class="grow"></div>
+          <div class="tabs" role="tablist" id="mods-tabs">
+            <button role="tab" data-tab="browse" class="on">Browse</button>
+            <button role="tab" data-tab="installed">Installed <i id="installed-count"></i></button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="vanilla-notice" hidden>
+          <span class="es-icon" data-icon="box"></span>
+          <h2>This profile runs vanilla Minecraft</h2>
+          <p>Mods need the Fabric loader. Your worlds and settings stay as they are.</p>
+          <button class="btn primary" id="to-fabric">Switch to Fabric</button>
+        </div>
+
+        <div class="mods-body" id="mods-browse">
+          <div class="search-row">
+            <label class="search" data-icon="search"><input id="mod-search" type="search" placeholder="Search mods" autocomplete="off" spellcheck="false" /></label>
+          </div>
+          <div class="chips" id="mod-cats"></div>
+          <div class="scroll" id="browse-scroll">
+            <div id="packs-block">
+              <h2 class="sec">One-click packs</h2>
+              <div class="packs" id="packs"></div>
+              <h2 class="sec" id="results-title">Popular</h2>
+            </div>
+            <div class="mod-list" id="mod-results"></div>
+          </div>
+        </div>
+
+        <div class="mods-body" id="mods-installed" hidden>
+          <div class="search-row">
+            <label class="search" data-icon="search"><input id="inst-search" type="search" placeholder="Filter installed mods" autocomplete="off" spellcheck="false" /></label>
+            <button class="btn" id="open-mods" data-icon="folder">Open folder</button>
+            <button class="btn" id="update-all" data-icon="refresh">Update all</button>
+          </div>
+          <div class="scroll"><div class="mod-list" id="mod-installed"></div></div>
+        </div>
+      </section>
+
+      <!-- 설정 -->
+      <section class="page" id="page-settings">
+        <div class="page-head"><div><h1>Settings</h1></div></div>
+        <div class="scroll settings">
+          <section class="group">
+            <h2>Accounts</h2>
+            <div class="card" id="account-list"></div>
+          </section>
+          <section class="group">
+            <h2>Game</h2>
+            <div class="card">
+              <div class="set col">
+                <div class="set-top"><div><b>Memory</b><p id="ram-note"></p></div><output id="ram-value"></output></div>
+                <input type="range" id="ram" min="2" max="16" step="1" aria-label="Memory" />
+              </div>
+              <div class="set">
+                <div><b>Java</b><p>The right version is installed for you. Only set a path if you want your own.</p></div>
+                <input type="text" id="java-path" placeholder="Automatic" spellcheck="false" aria-label="Java path" />
+              </div>
+              <label class="set">
+                <div><b>Show snapshots</b><p>Lists test versions of Minecraft when you make a profile.</p></div>
+                <input type="checkbox" class="switch" id="snapshots" />
+              </label>
+              <label class="set">
+                <div><b>Hide launcher while playing</b><p>It comes back when you close the game.</p></div>
+                <input type="checkbox" class="switch" id="close-on-launch" />
+              </label>
+            </div>
+          </section>
+          <section class="group">
+            <h2>Files and updates</h2>
+            <div class="card">
+              <div class="set">
+                <div><b>Game folder</b><p class="path" id="root-path"></p></div>
+                <button class="btn" id="open-root" data-icon="folder">Open</button>
+              </div>
+              <div class="set">
+                <div><b>Launcher logs</b><p>Useful when something goes wrong.</p></div>
+                <button class="btn" id="open-logs" data-icon="folder">Open</button>
+              </div>
+              <div class="set">
+                <div><b id="about-version"></b><p id="update-note">Updates install by themselves when you close the launcher.</p></div>
+                <button class="btn" id="check-update" data-icon="refresh">Check for updates</button>
+              </div>
+            </div>
+          </section>
+          <p class="legal">Not affiliated with Mojang or Microsoft.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="menu" id="menu" role="menu" hidden></div>
+  <div class="modal-back" id="modal-back" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script src="whatsnew.js"></script>
+  <script src="icons.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

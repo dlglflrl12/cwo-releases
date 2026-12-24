@@ -1,0 +1,19 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "cwoclient:inter-bold.ttf",
+//#if MC >= 1.20.5
+      "size": 9.0,
+//#else
+      "size": 10.9,
+//#endif
+      "oversample": 6.0,
+      "shift": [0.0, 0.5]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

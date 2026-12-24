@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'cwo-client'
+
+// 1.21.11 까지는 난독화된 게임이라 이름 변환(remap)이 필요하고, 26.1 부터는 필요 없어서 빌드 파일이 다릅니다
+def mc = providers.gradleProperty('mc').get()
+rootProject.buildFileName = mc.startsWith('1.') ? 'build.gradle' : 'build-unobf.gradle'

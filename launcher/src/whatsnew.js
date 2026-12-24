@@ -1,0 +1,15 @@
+// "What's new" 창에 나오는 내용. 새로 배포할 때 맨 위에 추가하고 id를 바꾸면 업데이트 뒤 한 번 자동으로 열립니다.
+const WHATS_NEW = {
+  id: '2026-12-24c',
+  title: 'A new look for Cwo',
+  items: [
+    ['Switch accounts in game', 'Click your name on the main menu to change account or add a new one, without restarting. Sign-in still happens in a Microsoft window from the launcher.'],
+    ['Hypixel safe mode', 'On Hypixel, mods that could break the rules turn off by themselves and come back when you leave. Change it in the mod menu under Client.'],
+    ['Smoother zoom, sharper text', 'Zoom now moves on every frame instead of in steps. Text, icons and rounded corners in the game menus are properly smoothed.'],
+    ['A new launcher', 'Every profile has its own cover, and the home screen shows what you play, your keys and your progress while the game loads.'],
+    ['Find mods faster', 'Popular mods show up right away. Filter by type, or add a whole pack with one click.'],
+    ['Presets in the mod menu', 'Turn on a full setup for PvP, survival or a clean screen from the bottom of the Right Shift menu.'],
+    ['New in-game mods', 'Block Info, Inventory, Session Time and Durability Alert. HUDs also arrange themselves now, so they no longer cover each other.'],
+    ['Fixed', 'Memory set while creating a profile is saved, Cwo Client stays off when you turn it off, and closing the launcher during a game no longer stops it from opening again.'],
+  ],
+};

@@ -1,0 +1,58 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.cwoclient.mixin",
+  //#if MC >= 26.1
+  "compatibilityLevel": "JAVA_25",
+//#elif MC >= 1.20.5
+  "compatibilityLevel": "JAVA_21",
+//#else
+  "compatibilityLevel": "JAVA_17",
+//#endif
+  "client": [
+//#if MC < 1.21.11
+    "AbstractTextureMixin",
+//#endif
+    "BackgroundRendererMixin",
+    "BossBarHudMixin",
+    "CameraMixin",
+    "ChatHudMixin",
+    "ClientLevelMixin",
+    "ClientWorldPropertiesMixin",
+    "EntityMixin",
+    "EntityRenderDispatcherMixin",
+    "FontTextureMixin",
+    "GameRendererMixin",
+//#if MC >= 1.21.11
+    "GlyphRenderStateMixin",
+//#endif
+    "GlyphRenderTypesMixin",
+    "HeldItemRendererMixin",
+    "InGameHudMixin",
+    "InGameOverlayRendererMixin",
+    "ItemEntityRendererMixin",
+    "LivingEntityMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftClientMixin",
+    "MinecraftSessionAccessor",
+    "MouseMixin",
+    "OverlayTextureAccessor",
+    "ParticleManagerMixin",
+    "PlayerListHudMixin",
+//#if MC >= 1.21.5
+    "RealmsClientAccessor",
+//#endif
+    "ScreenMixin",
+    "SimpleOptionAccessor",
+//#if MC >= 1.21.2 && MC < 1.21.4
+    "SimpleTextureAccessor",
+//#endif
+    "TitleScreenSwapMixin",
+    "UserAccessor",
+    "WorldRendererMixin",
+    "ZoomFovMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

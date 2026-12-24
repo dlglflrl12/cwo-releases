@@ -1,0 +1,13 @@
+// 마인크래프트 1.20.1 ~ 1.21.11 (난독화된 버전) 빌드
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20-SNAPSHOT'
+}
+
+apply from: 'common.gradle'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.ext.fabricApi}"
+}

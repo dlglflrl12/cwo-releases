@@ -1,0 +1,151 @@
+// 모든 버전 공통 빌드 설정 + 버전별 코드 전처리(//#if MC >= 1.21.2 ... //#else ... //#endif)
+
+def mcVer = project.property('mc') as String
+def row = file('versions.txt').readLines('UTF-8').collect { it.trim() }
+        .findAll { it && !it.startsWith('#') }.collect { it.split(/\s+/) }.find { it[0] == mcVer }
+if (row == null) throw new GradleException("Minecraft $mcVer is not in versions.txt")
+project.ext.fabricApi = row[1]
+def javaVer = row[2] as int
+
+version = "${project.mod_version}+${mcVer}"
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+// ---------- 전처리 ----------
+def parseV = { String v -> v.tokenize('.').collect { it as int } }
+def cmpV = { String a, String b ->
+    def x = parseV(a), y = parseV(b)
+    for (int i = 0; i < Math.max(x.size(), y.size()); i++) {
+        int p = i < x.size() ? x[i] : 0, q = i < y.size() ? y[i] : 0
+        if (p != q) return p <=> q
+    }
+    return 0
+}
+def evalCond = { String cond ->
+    cond.split(/\|\|/).any { String part ->
+        part.split('&&').every { String atom ->
+            def m = (atom.trim() =~ /^MC\s*(>=|<=|==|!=|>|<)\s*([0-9.]+)$/)
+            if (!m.matches()) throw new GradleException("Bad //#if condition: '$atom'")
+            int r = cmpV(mcVer, m.group(2))
+            switch (m.group(1)) {
+                case '>=': return r >= 0
+                case '<=': return r <= 0
+                case '>': return r > 0
+                case '<': return r < 0
+                case '==': return r == 0
+                default: return r != 0
+            }
+        }
+    }
+}
+def preprocessText = { String text, String name ->
+    def out = new StringBuilder()
+    def stack = [] // [부모가 켜짐?, 이미 맞은 분기 있음?, 지금 켜짐?]
+    boolean on = true
+    int n = 0
+    text.eachLine { String line ->
+        n++
+        def t = line.trim()
+        if (t.startsWith('//#if ')) {
+            boolean c = on && evalCond(t.substring(6))
+            stack.add([on, c, c] as boolean[]); on = c; out << '\n'; return
+        }
+        if (t.startsWith('//#elif ')) {
+            if (!stack) throw new GradleException("$name:$n //#elif without //#if")
+            def f = stack[stack.size() - 1]
+            boolean c = f[0] && !f[1] && evalCond(t.substring(8))
+            f[1] = f[1] || c; f[2] = c; on = c; out << '\n'; return
+        }
+        if (t == '//#else') {
+            if (!stack) throw new GradleException("$name:$n //#else without //#if")
+            def f = stack[stack.size() - 1]
+            boolean c = f[0] && !f[1]
+            f[1] = true; f[2] = c; on = c; out << '\n'; return
+        }
+        if (t == '//#endif') {
+            if (!stack) throw new GradleException("$name:$n //#endif without //#if")
+            def f = stack.remove(stack.size() - 1); on = f[0]; out << '\n'; return
+        }
+        out << (on ? line : '') << '\n'
+    }
+    if (stack) throw new GradleException("$name: missing //#endif")
+    return out.toString()
+}
+
+// renames.txt: 이 버전에서 이름만 바뀐 것들
+def renames = file('renames.txt').readLines('UTF-8').collect { it.trim() }
+        .findAll { it && !it.startsWith('#') }.collect { it.split(/\|/).collect { p -> p.trim() } }
+        .findAll { evalCond(it[0]) }
+        .collect {
+            def from = it[1]
+            def rx = (Character.isJavaIdentifierPart(from.charAt(0)) ? '\\b' : '') + java.util.regex.Pattern.quote(from) +
+                    (Character.isJavaIdentifierPart(from.charAt(from.length() - 1)) ? '\\b' : '')
+            [java.util.regex.Pattern.compile(rx), it[2]]
+        }
+def applyRenames = { String text ->
+    renames.each { r -> text = r[0].matcher(text).replaceAll(java.util.regex.Matcher.quoteReplacement(r[1])) }
+    return text
+}
+
+def ppDir = layout.buildDirectory.dir("pp/${mcVer}")
+def ppTask = tasks.register('preprocessSources') {
+    inputs.dir('src/main')
+    inputs.file('renames.txt')
+    inputs.property('mc', mcVer)
+    outputs.dir(ppDir)
+    doLast {
+        def outRoot = ppDir.get().asFile
+        project.delete(outRoot)
+        def srcRoot = file('src/main')
+        srcRoot.eachFileRecurse(groovy.io.FileType.FILES) { File f ->
+            def rel = srcRoot.toPath().relativize(f.toPath()).toString()
+            def dest = new File(outRoot, rel)
+            dest.parentFile.mkdirs()
+            if (f.name.endsWith('.java')) dest.setText(applyRenames(preprocessText(f.getText('UTF-8'), rel)), 'UTF-8')
+            else if (f.name.endsWith('.json')) dest.setText(preprocessText(f.getText('UTF-8'), rel), 'UTF-8')
+            else dest.bytes = f.bytes
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDirs = [ppDir.map { new File(it.asFile, 'java') }]
+        resources.srcDirs = [ppDir.map { new File(it.asFile, 'resources') }]
+    }
+}
+tasks.named('compileJava') { dependsOn ppTask }
+tasks.named('processResources') {
+    dependsOn ppTask
+    inputs.property 'version', project.version
+    inputs.property 'mc', mcVer
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version, 'mc': mcVer, 'java': javaVer
+    }
+}
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn ppTask }
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = javaVer
+    it.options.compilerArgs += ['-Xmaxerrs', '3000']
+}
+
+// 자동 검사용 실행: ./gradlew runClient -Paudit → 모든 믹스인을 적용해 보고 바로 종료
+loom {
+    runs {
+        client {
+            if (project.hasProperty('audit')) {
+                vmArg '-Dcwo.mixinAudit=true'
+                vmArg '-Dcwo.exitAfterAudit=true'
+                if (System.getenv('CWO_BRIDGE')) vmArg '-Dcwo.bridge=' + System.getenv('CWO_BRIDGE') // 가짜 런처 (tools/fake-bridge.py)
+                programArgs '--width', '1280', '--height', '720'
+            }
+        }
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}

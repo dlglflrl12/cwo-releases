@@ -1,0 +1,84 @@
+# 모든 지원 버전으로 모드를 빌드해 봅니다 (versions.txt 기준). 실패해도 다른 버전은 계속.
+name: Build all Minecraft versions
+on:
+  push:
+    branches: [multiversion]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.v.outputs.versions }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          src=mod/versions.txt; [ -f mod/ci-only.txt ] && src=mod/ci-only.txt
+          echo "versions=$(grep -vE '^\s*(#|$)' $src | awk '{print $1}' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ${{ fromJson(needs.list.outputs.versions) }}
+    name: mc ${{ matrix.mc }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.mc }}-${{ hashFiles('mod/*.gradle', 'mod/gradle/wrapper/*') }}
+      - name: Build
+        working-directory: mod
+        run: ./gradlew build --no-daemon -q -Pmc=${{ matrix.mc }} 2>&1 | grep -vE "^\s*$" | awk '!seen[$0]++'
+      - name: Start the game, apply every mixin, take screenshots (software graphics)
+        working-directory: mod
+        run: |
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 imagemagick xdotool > /dev/null
+          export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe DISPLAY=:99
+          Xvfb :99 -screen 0 1280x720x24 +extension GLX +render > /dev/null 2>&1 &
+          sleep 2
+          export CWO_BRIDGE=$PWD/bridge.json
+          python3 tools/fake-bridge.py $CWO_BRIDGE > bridge.log 2>&1 &
+          (timeout 20m ./gradlew runClient --no-daemon -q -Pmc=${{ matrix.mc }} -Paudit > run.log 2>&1) &
+          GAME=$!
+          mkdir -p shots
+          wait $GAME || true
+          cp run/screenshots/*.png shots/ 2>/dev/null || true
+          ls shots
+          grep -E "Test (click|screen)" run.log | head -40 || true
+          if ! grep -q "Test click result: .*CreateWorldScreen\|Test click result: .*SelectWorldScreen" run.log || ! grep -q "Test click result: .*OptionsScreen" run.log; then
+            echo "::error::main menu buttons did not respond to a real mouse click"; exit 1; fi
+          grep -E "\[Cwo\] World test|\[Cwo\] Test: no button" run.log || true
+          if grep -qE "\[Cwo\] HUD error|tick error" run.log; then
+            echo "::error::a HUD or mod threw an error in the world"; grep -E "HUD error|tick error" run.log | awk '!seen[$0]++' | head; exit 1; fi
+          grep "\[Cwo\] Check" run.log || true
+          if grep -q "\[Cwo\] Check FAILED" run.log || [ "$(grep -c 'Check OK: .*account' run.log)" != 3 ]; then
+            echo "::error::account or server-rules check failed"; cat bridge.log; grep -E "\[Cwo\]" run.log | tail -40; grep -A25 -iE "exception" run.log | head -80; exit 1; fi
+          if [ -e bridge.json ]; then echo "::error::the game left the launcher key file behind"; exit 1; fi
+          if ! grep -q "World test: zoom-off" run.log; then echo "::warning::world test did not finish"; fi
+          if grep -q "Mixin audit OK" run.log && grep -q "Test run finished" run.log; then echo "GAME STARTED, ALL MIXINS OK, MENUS DRAWN"; else
+            echo "::error::game test failed"; grep -iE "error|exception|mixin|caused by|at dev\.cwoclient" run.log | awk '!seen[$0]++' | head -n 120; tail -n 40 run.log; exit 1; fi
+      - name: Save screenshots to shots-${{ matrix.mc }} branch
+        if: always()
+        working-directory: mod
+        run: |
+          [ -d shots ] && [ -n "$(ls shots)" ] || exit 0
+          cp run.log shots/ 2>/dev/null || true
+          cd shots
+          git init -q -b shots-${{ matrix.mc }}
+          git config user.name cwo-bot; git config user.email cwo-bot@users.noreply.github.com
+          git add -A; git commit -qm "shots ${{ matrix.mc }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-${{ matrix.mc }}
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cwo-mod-${{ matrix.mc }}
+          path: mod/build/libs/*[0-9].jar

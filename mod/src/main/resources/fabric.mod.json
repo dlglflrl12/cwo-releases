@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "cwoclient",
+  "version": "${version}",
+  "name": "Cwo Client",
+  "description": "A personal PvP & quality-of-life client: HUD, zoom, freelook, waypoints and more",
+  "authors": [
+    "y692586"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.cwoclient.CwoClient"
+    ]
+  },
+  "mixins": [
+    "cwoclient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc}",
+    "java": ">=${java}",
+    "fabric-api": "*"
+  },
+  "icon": "assets/cwoclient/icon.png"
+}

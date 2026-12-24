@@ -1,0 +1,114 @@
+# GitHub에 올리면 자동으로 모드(.jar)와 Windows 설치 파일(.exe)을 만듭니다.
+# 올릴 때마다 버전이 1.0.<빌드 번호 + 15>로 자동으로 올라가고, Releases 페이지에 설치 파일(.exe)과 모드(.jar),
+# 자동 업데이트 정보(latest.yml)가 이 저장소의 Releases에 올라갑니다.
+# (1.0.15 까지는 다른 저장소에서 빌드해서, 번호가 이어지도록 빌드 번호에 15를 더함)
+# 설치된 런처는 cwo-releases 를 보고 스스로 업데이트합니다.
+# 휴대폰에서도 저장소 → Releases → 파일을 누르면 바로 받아집니다.
+name: Build Cwo Client
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    name: Supported Minecraft versions
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.v.outputs.versions }}
+      release: ${{ steps.r.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: echo "versions=$(grep -vE '^\s*(#|$)' mod/versions.txt | awk '{print $1}' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+      - id: r
+        run: echo "release=1.0.$((${{ github.run_number }} + 15))" >> "$GITHUB_OUTPUT"
+
+  mod:
+    name: Build mod for ${{ matrix.mc }}
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        mc: ${{ fromJson(needs.list.outputs.versions) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.mc }}-${{ hashFiles('mod/*.gradle', 'mod/gradle/wrapper/*') }}
+      - name: Build
+        working-directory: mod
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon -q -Pmc=${{ matrix.mc }} -Pmod_version=${{ needs.list.outputs.release }}
+          rm -f build/libs/*-sources.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cwo-mod-${{ matrix.mc }}
+          path: mod/build/libs/*.jar
+
+  launcher:
+    name: Build launcher (Windows .exe)
+    needs: [list, mod]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the mods (one per Minecraft version) into the launcher
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cwo-mod-*
+          merge-multiple: true
+          path: launcher/bundled-mods
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Set version ${{ needs.list.outputs.release }}
+        working-directory: launcher
+        run: npm version ${{ needs.list.outputs.release }} --no-git-tag-version --allow-same-version
+      - name: Install
+        working-directory: launcher
+        run: npm install
+      - name: Build installer
+        working-directory: launcher
+        run: npx electron-builder --win --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cwo-Launcher-Setup
+          path: launcher/dist/*.exe
+      - name: Read launcher version
+        id: ver
+        shell: bash
+        run: echo "version=$(node -p "require('./launcher/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Cwo Client ${{ steps.ver.outputs.version }}
+          target_commitish: main
+          make_latest: true
+          overwrite_files: true
+          body: |
+            **Cwo Launcher Setup (.exe)** — install this on Windows. It downloads Minecraft, Java and Fabric for you.
+            **cwo-client-…+<version>.jar** — the mod alone, one file per Minecraft version (1.20.1 – latest), for your own Fabric setup.
+
+            Windows may show a SmartScreen warning the first time: click "More info" → "Run anyway".
+            Already installed? The launcher updates itself — no need to download this again.
+          files: |
+            launcher/dist/*.exe
+            launcher/dist/*.exe.blockmap
+            launcher/dist/latest.yml
+            launcher/bundled-mods/*.jar

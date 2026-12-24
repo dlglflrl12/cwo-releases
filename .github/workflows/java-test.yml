@@ -1,0 +1,24 @@
+name: Java install test
+on:
+  push:
+    branches: [java-test]
+  workflow_dispatch:
+jobs:
+  java:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install launcher deps
+        working-directory: launcher
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Java 25 twice at the same time + reuse
+        working-directory: launcher
+        run: node -e "const m=require('./lib/minecraft');const r=process.env.RUNNER_TEMP+'/j1';let l='';const s=t=>{if(t!==l){console.log(t);l=t}};Promise.all([m.ensureJava(r,25,s),m.ensureJava(r,25,s)]).then(([a,b])=>m.ensureJava(r,25,()=>{}).then(c=>console.log('JAVA OK',a,a===b&&b===c?'(same)':'(DIFFERENT)'))).catch(e=>{console.error('FAILED:',e.message);process.exit(1)})"
+      - name: Windows curl download path
+        working-directory: launcher
+        run: node -e "require('./lib/net').downloadSystem('https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_windows_hotspot_25.0.5.1_2.zip.sha256.txt',process.env.RUNNER_TEMP+'/s.txt').then(f=>console.log('CURL OK',require('fs').readFileSync(f,'utf8'))).catch(e=>{console.error('FAILED:',e.message);process.exit(1)})"
+      - name: Java 17 and 21
+        working-directory: launcher
+        run: node -e "const m=require('./lib/minecraft');const r=process.env.RUNNER_TEMP+'/j3';(async()=>{for(const v of [17,21]){console.log('JAVA OK',await m.ensureJava(r,v,()=>{}))}})().catch(e=>{console.error('FAILED:',e.message);process.exit(1)})"
