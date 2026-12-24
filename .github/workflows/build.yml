@@ -33,7 +33,8 @@ jobs:
     needs: list
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: true
+      fail-fast: false
+      max-parallel: 8 # 부품 받는 서버가 한꺼번에 몰리면 거절함 (429)
       matrix:
         mc: ${{ fromJson(needs.list.outputs.versions) }}
     steps:
@@ -52,7 +53,11 @@ jobs:
         working-directory: mod
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon -q -Pmc=${{ matrix.mc }} -Pmod_version=${{ needs.list.outputs.release }}
+          for try in 1 2 3 4; do
+            ./gradlew build --no-daemon -q -Pmc=${{ matrix.mc }} -Pmod_version=${{ needs.list.outputs.release }} && break
+            [ $try = 4 ] && exit 1
+            echo "Build failed, trying again in $((try * 40)) seconds"; sleep $((try * 40))
+          done
           rm -f build/libs/*-sources.jar
       - uses: actions/upload-artifact@v4
         with:
